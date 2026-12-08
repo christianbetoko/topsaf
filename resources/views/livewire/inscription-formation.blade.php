@@ -13,14 +13,14 @@
 					</div>
 					<!-- Breadcrumbs-Menu -->
 					<div class="col-lg-5 col-md-5 col-12">
-						<div class="breadcrumbs-menu">
-							<ul aria-label="Fil d’Ariane">
+						<nav class="breadcrumbs-menu" aria-label="Fil d’Ariane">
+							<ul>
 								<li><a href="{{ route('home') }}">Accueil</a><i class="fa fa-angle-right" aria-hidden="true"></i></li>
 								<li><a href="{{ route('formations') }}">Formations</a><i class="fa fa-angle-right" aria-hidden="true"></i></li>
 								<li><a href="{{ route('formation', $formation->slug) }}">{{ $formation->title }}</a><i class="fa fa-angle-right" aria-hidden="true"></i></li>
 								<li class="active"><span aria-current="page">Inscription</span></li>
 							</ul>
-						</div>
+						</nav>
 					</div>
 				</div>
 			</div>
