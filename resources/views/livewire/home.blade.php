@@ -39,8 +39,7 @@
 		}
 
 		.home-page .hero-content .home-eyebrow,
-		.home-page .home-intro .home-eyebrow,
-		.home-page .home-testimonials .home-eyebrow {
+		.home-page .home-intro .home-eyebrow {
 			display: inline-block;
 			margin-bottom: 18px;
 			padding: 8px 13px;
@@ -112,8 +111,7 @@
 			content: "";
 		}
 
-		.home-page .home-intro .home-eyebrow,
-		.home-page .home-testimonials .home-eyebrow {
+		.home-page .home-intro .home-eyebrow {
 			border-color: rgba(8, 124, 120, .18);
 			background: var(--home-mint);
 			color: var(--home-teal);
@@ -222,86 +220,210 @@
 			font-weight: 700;
 		}
 
-		.home-page .home-testimonials {
-			padding-bottom: 80px;
-			background: #fff;
+		.home-page .home-products {
+			position: relative;
+			overflow: hidden;
+			padding: 78px 0 86px;
+			background: #f5f9f8;
 		}
 
-		.home-page .home-testimonials .testimonial-bg {
-			padding: 95px 0 135px;
-			background-color: #edf6f3;
-			background-image: linear-gradient(120deg, rgba(237, 246, 243, .96), rgba(237, 246, 243, .84)), url('{{ asset('assets/img/footer-bg.jpg') }}');
-			background-position: center;
-			background-size: cover;
+		.home-page .home-products::before {
+			position: absolute;
+			top: -210px;
+			left: -155px;
+			width: 440px;
+			height: 440px;
+			border: 1px solid rgba(8, 124, 120, .1);
+			border-radius: 50%;
+			content: "";
+			pointer-events: none;
 		}
 
-		.home-page .home-testimonials .section-title {
-			margin-bottom: 0;
+		.home-page .home-products > .container {
+			position: relative;
+			z-index: 1;
 		}
 
-		.home-page .home-testimonials .section-title h3 {
-			margin-bottom: 12px;
+		.home-page .products-heading {
+			max-width: 700px;
+			margin: 0 auto 34px;
+			text-align: center;
+		}
+
+		.home-page .products-eyebrow {
+			display: inline-block;
+			margin-bottom: 13px;
+			padding: 8px 13px;
+			border: 1px solid rgba(8, 124, 120, .16);
+			border-radius: 30px;
+			background: var(--home-mint);
+			color: var(--home-teal);
+			font-size: 11px;
+			font-weight: 700;
+			letter-spacing: 1.4px;
+		}
+
+		.home-page .products-heading h2 {
+			margin: 0 0 11px;
 			color: var(--home-ink);
 			font-size: clamp(30px, 3.5vw, 42px);
 			font-weight: 700;
 		}
 
-		.home-page .home-testimonials .section-title p {
+		.home-page .products-heading p {
+			margin: 0;
 			color: var(--home-muted);
-			font-size: 16px;
+			font-size: 15px;
+			line-height: 1.75;
 		}
 
-		.home-page .testimonial-main {
-			margin-top: -70px;
-		}
-
-		.home-page .testimonial-item {
-			padding: 30px;
-			border: 1px solid #e8efed;
+		.home-page .home-product-card {
+			display: flex;
+			height: 100%;
+			flex-direction: column;
+			overflow: hidden;
+			border: 1px solid #e5eeeb;
 			border-radius: 14px;
 			background: #fff;
-			box-shadow: 0 16px 40px rgba(23, 59, 70, .08);
+			box-shadow: 0 12px 32px rgba(23, 59, 70, .07);
+			transition: transform .2s ease, box-shadow .2s ease;
 		}
 
-		.home-page .testimnial-left {
-			padding: 10px;
-			border-radius: 10px;
-			background: #f5f9f8;
+		.home-page .home-product-card:hover {
+			transform: translateY(-4px);
+			box-shadow: 0 18px 38px rgba(23, 59, 70, .12);
 		}
 
-		.home-page .testimonial-head img {
-			width: 96px;
-			height: 96px;
-			border: 4px solid #fff;
-			border-radius: 50%;
-			object-fit: cover;
+		.home-page .home-product-visual {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			aspect-ratio: 4 / 3;
+			overflow: hidden;
+			padding: 16px;
+			background: linear-gradient(145deg, #f1f7f5, #e1efea);
 		}
 
-		.home-page .testimonial-bottom h6 {
-			margin: 12px 0 4px;
+		.home-page .home-product-visual img {
+			width: 100%;
+			height: 100%;
+			object-fit: contain;
+			transition: transform .3s ease;
+		}
+
+		.home-page .home-product-card:hover .home-product-visual img {
+			transform: scale(1.04);
+		}
+
+		.home-page .home-product-placeholder {
+			color: var(--home-teal);
+			font-size: 48px;
+		}
+
+		.home-page .home-product-content {
+			display: flex;
+			flex: 1;
+			flex-direction: column;
+			padding: 20px;
+		}
+
+		.home-page .home-product-category {
+			margin-bottom: 8px;
+			color: var(--home-teal);
+			font-size: 10px;
+			font-weight: 700;
+			letter-spacing: .9px;
+			text-transform: uppercase;
+		}
+
+		.home-page .home-product-content h3 {
+			margin: 0 0 12px;
+			font-size: 18px;
+			font-weight: 700;
+			line-height: 1.4;
+			overflow-wrap: anywhere;
+		}
+
+		.home-page .home-product-content h3 a {
 			color: var(--home-ink);
-			font-size: 16px;
+		}
+
+		.home-page .home-product-content h3 a:hover {
+			color: var(--home-teal);
+			text-decoration: none;
+		}
+
+		.home-page .home-product-price {
+			margin: auto 0 15px;
+			color: var(--home-teal);
+			font-size: 17px;
 			font-weight: 700;
 		}
 
-		.home-page .testimonial-bottom p {
-			margin-bottom: 8px;
+		.home-page .home-product-link {
+			display: inline-flex;
+			min-height: 41px;
+			align-items: center;
+			justify-content: center;
+			gap: 8px;
+			padding: 9px 13px;
+			border: 1px solid var(--home-teal);
+			border-radius: 6px;
+			color: var(--home-teal);
+			font-size: 12px;
+			font-weight: 700;
+			transition: color .2s ease, background .2s ease;
+		}
+
+		.home-page .home-product-link:hover {
+			background: var(--home-teal);
+			color: #fff;
+			text-decoration: none;
+		}
+
+		.home-page .home-products-all {
+			margin-top: 12px;
+			text-align: center;
+		}
+
+		.home-page .home-products-all a {
+			display: inline-flex;
+			min-height: 46px;
+			align-items: center;
+			justify-content: center;
+			gap: 9px;
+			padding: 11px 20px;
+			border-radius: 6px;
+			background: var(--home-teal);
+			color: #fff;
+			font-size: 13px;
+			font-weight: 700;
+			transition: background .2s ease;
+		}
+
+		.home-page .home-products-all a:hover {
+			background: var(--home-ink);
+			text-decoration: none;
+		}
+
+		.home-page .products-empty {
+			padding: 40px 20px;
+			border: 1px dashed #cbded8;
+			border-radius: 14px;
+			background: rgba(255, 255, 255, .75);
 			color: var(--home-muted);
-			line-height: 1.6;
+			text-align: center;
 		}
 
-		.home-page .testimonial-right {
-			padding: 16px 8px;
+		.home-page .products-empty i {
+			display: block;
+			margin-bottom: 10px;
+			color: var(--home-teal);
+			font-size: 34px;
 		}
 
-		.home-page .testimonial-right > p {
-			color: var(--home-ink);
-			font-size: 17px;
-			line-height: 1.9;
-		}
-
-		.home-page .testimonial-right .stars i {
-			color: #d2a85a;
+		.home-page .products-empty p {
+			margin: 0;
 		}
 
 		@media (max-width: 767px) {
@@ -347,8 +469,12 @@
 				border-right: 0;
 			}
 
-			.home-page .testimonial-item {
-				padding: 18px;
+			.home-page .home-products {
+				padding: 58px 0 66px;
+			}
+
+			.home-page .home-product-content {
+				padding: 17px;
 			}
 		}
 	</style>
@@ -477,70 +603,58 @@
 		</section>
 	@endif
 
-	@if ($temoignages->isNotEmpty())
-		<section class="testimonial-area home-testimonials">
-			<div class="testimonial-bg">
-				<div class="container">
-					<div class="row">
-						<div class="col-lg-8 col-12">
-							<div class="section-title">
-								<span class="home-eyebrow">ILS NOUS FONT CONFIANCE</span>
-								<h3>Leurs expériences</h3>
-								<div class="line-bot"></div>
-								<p>Les mots de celles et ceux qui connaissent Top Santé Fukang.</p>
-							</div>
-						</div>
-					</div>
-				</div>
+	<section class="home-products" aria-labelledby="home-products-title">
+		<div class="container">
+			<div class="products-heading">
+				<span class="products-eyebrow"><i class="fa fa-leaf" aria-hidden="true"></i> Notre sélection</span>
+				<h2 id="home-products-title">Nos produits</h2>
+				<p>Découvrez une sélection de produits dédiés au bien-être et à la santé.</p>
 			</div>
-			<div class="testimonial-main">
-				<div class="container">
-					<div class="row">
-						<div class="col-12">
-							<div class="testimnial-slider">
-								@foreach ($temoignages as $temoignage)
-									<div class="testimonial-item">
-										<div class="row align-items-center">
-											<div class="col-lg-4 col-md-5 col-12">
-												<div class="testimnial-left">
-													<div class="testimonial-head">
-														<img src="{{ asset('storage/' . $temoignage->image) }}" alt="{{ $temoignage->name }}">
-													</div>
-													<div class="testimonial-bottom">
-														<h6>{{ $temoignage->name }}</h6>
-														<p>{{ $temoignage->job }}@if($temoignage->company)<br><b>{{ $temoignage->company }}</b>@endif</p>
-													</div>
-													<ul class="testimonial-social">
-														@if ($temoignage->facebook)<li><a href="{{ $temoignage->facebook }}" aria-label="Facebook"><i class="fa fa-facebook"></i></a></li>@endif
-														@if ($temoignage->twitter)<li><a href="{{ $temoignage->twitter }}" aria-label="Twitter"><i class="fa fa-twitter"></i></a></li>@endif
-														@if ($temoignage->linkedin)<li><a href="{{ $temoignage->linkedin }}" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a></li>@endif
-														@if ($temoignage->instagram)<li><a href="{{ $temoignage->instagram }}" aria-label="Instagram"><i class="fa fa-instagram"></i></a></li>@endif
-														@if ($temoignage->youtube)<li><a href="{{ $temoignage->youtube }}" aria-label="YouTube"><i class="fa fa-youtube"></i></a></li>@endif
-														@if ($temoignage->tiktok)<li><a href="{{ $temoignage->tiktok }}" aria-label="TikTok"><i class="fa fa-music"></i></a></li>@endif
-														@if ($temoignage->website)<li><a href="{{ $temoignage->website }}" aria-label="Site web"><i class="fa fa-globe"></i></a></li>@endif
-													</ul>
-												</div>
-											</div>
-											<div class="col-lg-8 col-md-7 col-12">
-												<div class="testimonial-right">
-													<p>{{ $temoignage->content }}</p>
-													<div class="stars" aria-label="5 étoiles sur 5">
-														<ul>
-															@for ($star = 0; $star < 5; $star++)
-																<li><i class="fa fa-star" aria-hidden="true"></i></li>
-															@endfor
-														</ul>
-													</div>
-												</div>
-											</div>
-										</div>
-									</div>
-								@endforeach
-							</div>
+
+			@if ($products->isNotEmpty())
+				<div class="row">
+					@foreach ($products as $product)
+						@php
+							$imagePath = is_array($product->images) ? ($product->images[0] ?? null) : null;
+						@endphp
+						<div class="col-lg-3 col-md-6 col-12 mb-4" wire:key="home-product-{{ $product->id }}">
+							<article class="home-product-card">
+								<a
+									class="home-product-visual {{ $imagePath ? '' : 'home-product-placeholder' }}"
+									href="{{ route('produit', ['slug' => $product->slug]) }}"
+									aria-label="Découvrir {{ $product->name }}">
+									@if ($imagePath)
+										<img src="{{ asset('storage/' . $imagePath) }}" alt="{{ $product->name }}" loading="lazy">
+									@else
+										<i class="fa fa-leaf" aria-hidden="true"></i>
+									@endif
+								</a>
+								<div class="home-product-content">
+									@if ($product->category)
+										<span class="home-product-category">{{ $product->category->name }}</span>
+									@endif
+									<h3><a href="{{ route('produit', ['slug' => $product->slug]) }}">{{ $product->name }}</a></h3>
+									@if ($product->price !== null && $product->price !== '')
+										<p class="home-product-price">{{ number_format((float) $product->price, 2) }} {{ $product->devise }}</p>
+									@endif
+									<a class="home-product-link" href="{{ route('produit', ['slug' => $product->slug]) }}">
+										Voir le produit <i class="fa fa-arrow-right" aria-hidden="true"></i>
+									</a>
+								</div>
+							</article>
 						</div>
-					</div>
+					@endforeach
 				</div>
+			@else
+				<div class="products-empty">
+					<i class="fa fa-shopping-bag" aria-hidden="true"></i>
+					<p>Aucun produit n’est publié pour le moment.</p>
+				</div>
+			@endif
+
+			<div class="home-products-all">
+				<a href="{{ route('produits') }}">Voir tous les produits <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
 			</div>
-		</section>
-	@endif
+		</div>
+	</section>
 </div>
