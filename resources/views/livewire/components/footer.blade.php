@@ -522,7 +522,7 @@
         <div class="footer-bottom">
             <div class="container">
                 <div class="footer-bottom-inner">
-                    <p class="footer-copyright">Copyright © {{ date('Y') }} TOPSAF. Développé par <a href="https://christianbetoko.dev" target="_blank" rel="noopener noreferrer">CB</a></p>
+                    <p class="footer-copyright">Copyright © {{ date('Y') }} TOPSAF. Tout droit réservé.</p>
                     <ul class="footer-legal">
                         <li><a href="#">Politique de confidentialité</a></li>
                         <li><a href="#">Conditions d’utilisation</a></li>

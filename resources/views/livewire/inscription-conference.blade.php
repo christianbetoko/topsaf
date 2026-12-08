@@ -1,26 +1,27 @@
-<div>
+<div class="registration-page">
     {{-- Nothing in the world is as soft and yielding as water. --}}
        <!-- Breadcrumbs -->
-		<div class="breadcrumbs" style="background-image:url('{{asset('assets/img/footer-bg.jpg')}}')">
+		<div class="breadcrumbs site-breadcrumbs>
 			<div class="container">
-				<div class="row">
+				<div class="row align-items-center">
 					<!-- Breadcrumbs-Content -->
-					<div class="col-lg-12 col-md-12 col-12">
+					<div class="col-lg-7 col-md-7 col-12">
 						<div class="breadcrumbs-content">
-							<h2>INSCRIPTION : {{ $conference->title }}</h2>
-							
+							<h2>Inscription à une conférence</h2>
+							<p>{{ $conference->title }}</p>
 						</div>
 					</div>
 					<!-- Breadcrumbs-Menu -->
-					{{-- <div class="col-lg-5 col-md-5 col-12">
+					<div class="col-lg-5 col-md-5 col-12">
 						<div class="breadcrumbs-menu">
 							<ul>
 								<li><a href="{{ route('home') }}">Accueil</a><i class="fa fa-angle-double-right"></i></li>
-								<li><a href="{{ route('formations') }}">Formations</a><i class="fa fa-angle-double-right"></i></li>
-								<li class="active"><a href="{{ route('formation', $formation->slug) }}">{{ $formation->title }}</a></li>
+								<li><a href="{{ route('conferences') }}">Conférences</a><i class="fa fa-angle-right" aria-hidden="true"></i></li>
+								<li><a href="{{ route('conference', $conference->slug) }}">{{ $conference->title }}</a><i class="fa fa-angle-right" aria-hidden="true"></i></li>
+								<li class="active"><span aria-current="page">Inscription</span></li>
 							</ul>
-						</div>	
-					</div> --}}
+						</div>
+					</div>
 				</div>
 			</div>
 		</div>
