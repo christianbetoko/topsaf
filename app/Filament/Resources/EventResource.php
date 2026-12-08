@@ -15,6 +15,8 @@ class EventResource extends Resource
     protected static ?string $model = Event::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-calendar-days';
+    protected static ?string $navigationGroup = 'Activités';
+    protected static ?int $navigationSort = 3;
 
     protected static ?string $navigationLabel = 'Événements';
 
@@ -23,6 +25,7 @@ class EventResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Détails de l\'événement')
+                    ->icon('heroicon-o-calendar-days')
                     ->schema([
                         Forms\Components\TextInput::make('title')
                             ->label('Titre')
@@ -46,6 +49,7 @@ class EventResource extends Resource
                     ])->columns(2),
 
                 Forms\Components\Section::make('Médias')
+                    ->icon('heroicon-o-photo')
                     ->schema([
                         Forms\Components\FileUpload::make('images')
                             ->label('Galerie Photos')
@@ -64,6 +68,7 @@ class EventResource extends Resource
                     ]),
 
                 Forms\Components\Section::make('Paramètres')
+                    ->icon('heroicon-o-eye')
                     ->schema([
                         Forms\Components\Toggle::make('is_active')
                             ->label('Actif / Visible')
@@ -100,6 +105,8 @@ class EventResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Filtrer par statut'),

@@ -23,6 +23,8 @@ class EnterpriseResource extends Resource
     protected static ?string $model = Enterprise::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
+    protected static ?string $navigationGroup = 'Site & identité';
+    protected static ?int $navigationSort = 1;
     
     protected static ?string $navigationLabel = 'Entreprise';
 
@@ -32,6 +34,7 @@ class EnterpriseResource extends Resource
             ->schema([
                 // Section 1 : Informations Générales
                 Section::make('Identité de l\'entreprise')
+                    ->icon('heroicon-o-building-office-2')
                     ->schema([
                         TextInput::make('name')
                             ->label('Nom de l\'entreprise')
@@ -48,6 +51,7 @@ class EnterpriseResource extends Resource
 
                 // Section 2 : Vision & Mission
                 Section::make('Stratégie')
+                    ->icon('heroicon-o-light-bulb')
                     ->schema([
                         TextInput::make('mission')
                             ->label('Notre Mission'),
@@ -57,6 +61,7 @@ class EnterpriseResource extends Resource
 
                 // Section 3 : Contenu Riche
                 Section::make('Détails')
+                    ->icon('heroicon-o-document-text')
                     ->schema([
                         RichEditor::make('description')
                             ->label('Description détaillée')
@@ -68,6 +73,7 @@ class EnterpriseResource extends Resource
 
                 // Section 4 : Médias (Logos)
                 Section::make('Identité Visuelle')
+                    ->icon('heroicon-o-photo')
                     ->description('Téléchargez les différentes versions du logo.')
                     ->schema([
                         FileUpload::make('logo')
@@ -114,6 +120,8 @@ class EnterpriseResource extends Resource
                     ->dateTime('d/m/Y')
                     ->sortable(),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([])
             ->actions([
                 Tables\Actions\EditAction::make(),

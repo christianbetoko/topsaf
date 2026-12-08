@@ -14,14 +14,17 @@ class InscriptionConferenceResource extends Resource
     protected static ?string $model = InscriptionConference::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
+    protected static ?string $navigationGroup = 'Inscriptions';
+    protected static ?int $navigationSort = 2;
     
-    protected static ?string $navigationLabel = 'Inscriptions-Conférences';
+    protected static ?string $navigationLabel = 'Conférences';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Section::make('Détails de l\'inscription')
+                    ->icon('heroicon-o-user-group')
                     ->description('Toutes les informations sont en lecture seule.')
                     ->schema([
                         Forms\Components\Select::make('conference_id')
@@ -77,6 +80,8 @@ class InscriptionConferenceResource extends Resource
                     ->dateTime('d/m/Y H:i')
                     ->sortable(),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\SelectFilter::make('conference')
                     ->relationship('conference', 'title'),

@@ -19,9 +19,19 @@
 		======================================*/ 
 		$('.mobile-menu').slicknav({
 			prependTo:".mobile-nav",
-			label: '',
+			label: 'Menu',
 			duration: 500,
 			easingOpen: "easeOutBounce",
+			closeOnClick: true,
+		});
+		$('.mobile-nav .slicknav_btn')
+			.attr('aria-label', 'Ouvrir le menu')
+			.attr('aria-expanded', 'false');
+		$('.mobile-nav').on('click', '.slicknav_btn', function() {
+			var isOpen = $(this).hasClass('slicknav_open');
+			$(this)
+				.attr('aria-expanded', isOpen ? 'true' : 'false')
+				.attr('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
 		});
 		
 		/*================================

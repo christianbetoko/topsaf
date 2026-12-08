@@ -16,6 +16,8 @@ class FormationResource extends Resource
     protected static ?string $model = Formation::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
+    protected static ?string $navigationGroup = 'Activités';
+    protected static ?int $navigationSort = 1;
     
     protected static ?string $navigationLabel = 'Formations';
 
@@ -26,6 +28,7 @@ class FormationResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Informations Générales')
+                            ->icon('heroicon-o-academic-cap')
                             ->schema([
                                 Forms\Components\TextInput::make('title')
                                     ->label('Titre de la formation')
@@ -51,6 +54,7 @@ class FormationResource extends Resource
                             ])->columns(2),
 
                         Forms\Components\Section::make('Médias')
+                            ->icon('heroicon-o-photo')
                             ->schema([
                                 Forms\Components\FileUpload::make('image')
                                     ->image()
@@ -65,6 +69,7 @@ class FormationResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Logistique & Prix')
+                            ->icon('heroicon-o-currency-dollar')
                             ->schema([
                                 Forms\Components\Toggle::make('is_active')
                                     ->label('Ouverte aux inscriptions')
@@ -82,6 +87,7 @@ class FormationResource extends Resource
                             ]),
 
                         Forms\Components\Section::make('Calendrier')
+                            ->icon('heroicon-o-calendar-days')
                             ->schema([
                                 Forms\Components\DatePicker::make('start_date')
                                     ->label('Date de début'),
@@ -115,6 +121,8 @@ class FormationResource extends Resource
                 Tables\Columns\ToggleColumn::make('is_active')
                     ->label('Active'),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active'),
             ])

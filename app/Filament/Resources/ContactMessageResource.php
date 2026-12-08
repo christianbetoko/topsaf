@@ -14,6 +14,8 @@ class ContactMessageResource extends Resource
     protected static ?string $model = ContactMessage::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-envelope';
+    protected static ?string $navigationGroup = 'Contacts & adresses';
+    protected static ?int $navigationSort = 3;
     
     protected static ?string $navigationLabel = 'Messages de contact';
 
@@ -22,6 +24,7 @@ class ContactMessageResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Détails du Message')
+                    ->icon('heroicon-o-envelope')
                     ->description('Contenu envoyé via le formulaire de contact.')
                     ->schema([
                         Forms\Components\TextInput::make('name')
@@ -76,6 +79,7 @@ class ContactMessageResource extends Resource
                     ->sortable(),
             ])
             ->defaultSort('created_at', 'desc') // Les plus récents en premier
+            ->striped()
             ->filters([
                 //
             ])

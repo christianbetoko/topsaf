@@ -17,14 +17,19 @@ class CategoryProductResource extends Resource
     protected static ?string $model = CategoryProduct::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
+    protected static ?string $navigationGroup = 'Catalogue';
+    protected static ?int $navigationSort = 1;
 
     protected static ?string $modelLabel = 'Catégorie de Produit';
+    protected static ?string $navigationLabel = 'Catégories de produits';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Section::make('Détails de la catégorie')
+                    ->icon('heroicon-o-tag')
+                    ->description('Organisez les produits et facilitez leur recherche dans le catalogue.')
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Nom de la catégorie')
@@ -68,6 +73,8 @@ class CategoryProductResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 //
             ])

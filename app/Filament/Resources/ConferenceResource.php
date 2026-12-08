@@ -15,7 +15,8 @@ class ConferenceResource extends Resource
     protected static ?string $model = Conference::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-presentation-chart-bar';
-    
+    protected static ?string $navigationGroup = 'Activités';
+    protected static ?int $navigationSort = 2;
     protected static ?string $navigationLabel = 'Conférences';
 
     public static function form(Form $form): Form
@@ -24,6 +25,7 @@ class ConferenceResource extends Resource
             ->schema([
                 // SECTION 1 : INFORMATIONS PRINCIPALES
                 Forms\Components\Section::make('Informations Générales')
+                    ->icon('heroicon-o-presentation-chart-bar')
                     ->description('Définissez le titre et le contenu de la conférence')
                     ->schema([
                         Forms\Components\TextInput::make('title')
@@ -52,6 +54,7 @@ class ConferenceResource extends Resource
 
                 // SECTION 2 : MÉDIAS ET LIEU
                 Forms\Components\Section::make('Médias & Localisation')
+                    ->icon('heroicon-o-photo')
                     ->schema([
                         Forms\Components\FileUpload::make('image')
                             ->label('Image de couverture')
@@ -72,6 +75,7 @@ class ConferenceResource extends Resource
 
                 // SECTION 3 : PARAMÈTRES
                 Forms\Components\Section::make('Logistique & Visibilité')
+                    ->icon('heroicon-o-calendar-days')
                     ->schema([
                         Forms\Components\DatePicker::make('_date')
                             ->label('Date prévue')
@@ -122,6 +126,8 @@ class ConferenceResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Filtrer par statut'),

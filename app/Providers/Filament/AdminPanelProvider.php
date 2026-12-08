@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationGroup;
 use Filament\Pages;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -27,8 +28,17 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('TOP SANTÉ FUKANG')
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => Color::Teal,
+            ])
+            ->navigationGroups([
+                NavigationGroup::make()->label('Site & identité'),
+                NavigationGroup::make()->label('Contenus'),
+                NavigationGroup::make()->label('Activités'),
+                NavigationGroup::make()->label('Catalogue'),
+                NavigationGroup::make()->label('Contacts & adresses'),
+                NavigationGroup::make()->label('Inscriptions'),
             ])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')

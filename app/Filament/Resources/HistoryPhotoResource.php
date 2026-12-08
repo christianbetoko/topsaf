@@ -23,6 +23,8 @@ class HistoryPhotoResource extends Resource
     protected static ?string $model = HistoryPhoto::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-camera';
+    protected static ?string $navigationGroup = 'Contenus';
+    protected static ?int $navigationSort = 2;
     
     protected static ?string $navigationLabel = 'Photos Historiques';
 
@@ -31,6 +33,7 @@ class HistoryPhotoResource extends Resource
         return $form
             ->schema([
                 Section::make('Détails de la Photo')
+                    ->icon('heroicon-o-camera')
                     ->description('Informations sur l\'événement ou l\'époque de la photo.')
                     ->schema([
                         TextInput::make('title')
@@ -51,6 +54,7 @@ class HistoryPhotoResource extends Resource
                     ])->columnSpan(2),
 
                 Section::make('Média')
+                    ->icon('heroicon-o-photo')
                     ->schema([
                         FileUpload::make('image')
                             ->label('Photo historique')
@@ -89,6 +93,8 @@ class HistoryPhotoResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Statut de visibilité'),

@@ -23,6 +23,8 @@ class SlideResource extends Resource
     protected static ?string $model = Slide::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-photo';
+    protected static ?string $navigationGroup = 'Site & identité';
+    protected static ?int $navigationSort = 2;
     
     protected static ?string $navigationLabel = 'Slideshow';
 
@@ -31,6 +33,7 @@ class SlideResource extends Resource
         return $form
             ->schema([
                 Section::make('Contenu du Slide')
+                    ->icon('heroicon-o-document-text')
                     ->description('Informations textuelles affichées sur l\'image.')
                     ->schema([
                         TextInput::make('title')
@@ -45,6 +48,7 @@ class SlideResource extends Resource
                     ])->columnSpan(2),
 
                 Section::make('Statut')
+                    ->icon('heroicon-o-eye')
                     ->schema([
                         Toggle::make('is_active')
                             ->label('Visible sur le site')
@@ -53,6 +57,7 @@ class SlideResource extends Resource
                     ])->columnSpan(1),
 
                 Section::make('Médias')
+                    ->icon('heroicon-o-photo')
                     ->schema([
                         FileUpload::make('image')
                             ->label('Image de fond')
@@ -65,6 +70,7 @@ class SlideResource extends Resource
                     ])->columnSpan(2),
 
                 Section::make('Bouton d\'action (CTA)')
+                    ->icon('heroicon-o-cursor-arrow-rays')
                     ->schema([
                         TextInput::make('text_button')
                             ->label('Texte du bouton')
@@ -103,6 +109,8 @@ class SlideResource extends Resource
                     ->dateTime('d/m/Y')
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Visibilité'),

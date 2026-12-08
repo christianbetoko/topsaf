@@ -16,6 +16,8 @@ class TemoignageResource extends Resource
     protected static ?string $model = Temoignage::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-bottom-center-text';
+    protected static ?string $navigationGroup = 'Contenus';
+    protected static ?int $navigationSort = 1;
     
     protected static ?string $navigationLabel = 'Témoignages';
 
@@ -26,6 +28,7 @@ class TemoignageResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Identité & Contenu')
+                            ->icon('heroicon-o-chat-bubble-left-right')
                             ->schema([
                                 Forms\Components\TextInput::make('name')
                                     ->label('Nom complet')
@@ -55,6 +58,7 @@ class TemoignageResource extends Resource
                             ])->columns(2),
 
                         Forms\Components\Section::make('Réseaux Sociaux & Liens')
+                            ->icon('heroicon-o-share')
                             ->description('Liens vers les profils sociaux du témoin')
                             ->schema([
                                 Forms\Components\TextInput::make('website')->url()->prefix('https://'),
@@ -70,6 +74,7 @@ class TemoignageResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Statut & Image')
+                            ->icon('heroicon-o-photo')
                             ->schema([
                                 Forms\Components\Toggle::make('is_active')
                                     ->label('Afficher en ligne')
@@ -116,6 +121,8 @@ class TemoignageResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Statut Actif'),

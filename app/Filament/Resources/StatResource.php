@@ -15,6 +15,8 @@ class StatResource extends Resource
     protected static ?string $model = Stat::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
+    protected static ?string $navigationGroup = 'Site & identité';
+    protected static ?int $navigationSort = 3;
     
     protected static ?string $navigationLabel = 'Statistiques';
 
@@ -23,6 +25,7 @@ class StatResource extends Resource
         return $form
             ->schema([
                 Forms\Components\Section::make('Détails de la Statistique')
+                    ->icon('heroicon-o-chart-bar')
                     ->schema([
                         Forms\Components\TextInput::make('name')
                             ->label('Libellé / Nom')
@@ -70,6 +73,8 @@ class StatResource extends Resource
                     ->dateTime('d/m/Y')
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Actif uniquement'),

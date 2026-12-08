@@ -15,13 +15,17 @@ class InscriptionFormationResource extends Resource
 {
     protected static ?string $model = InscriptionFormation::class;
     protected static ?string $navigationIcon = 'heroicon-o-identification';
-    protected static ?string $modelLabel = 'Inscriptions-Formations';
+    protected static ?string $navigationGroup = 'Inscriptions';
+    protected static ?int $navigationSort = 1;
+    protected static ?string $modelLabel = 'Inscription à une formation';
+    protected static ?string $navigationLabel = 'Formations';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
                 Forms\Components\Section::make('Détails de l\'inscription')
+                    ->icon('heroicon-o-academic-cap')
                     ->schema([
                         Forms\Components\TextInput::make('prenom'),
                         Forms\Components\TextInput::make('nom'),
@@ -57,6 +61,8 @@ class InscriptionFormationResource extends Resource
                     ->dateTime('d/m/Y H:i')
                     ->sortable(),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\SelectFilter::make('formation')
                     ->relationship('formation', 'title'), // Modifié ici : title

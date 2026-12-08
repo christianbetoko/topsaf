@@ -14,7 +14,8 @@ class AddressResource extends Resource
     protected static ?string $model = Address::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-map-pin';
-    
+    protected static ?string $navigationGroup = 'Contacts & adresses';
+    protected static ?int $navigationSort = 2;
     protected static ?string $navigationLabel = 'Adresses & Points de vente';
 
     public static function form(Form $form): Form
@@ -24,6 +25,7 @@ class AddressResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Informations de Localisation')
+                            ->icon('heroicon-o-map-pin')
                             ->schema([
                                 Forms\Components\TextInput::make('name')
                                     ->label('Nom du lieu')
@@ -46,6 +48,7 @@ class AddressResource extends Resource
                             ])->columns(2),
 
                         Forms\Components\Section::make('Coordonnées GPS')
+                            ->icon('heroicon-o-globe-alt')
                             ->description('Utile pour l\'affichage sur une carte (Google Maps)')
                             ->schema([
                                 Forms\Components\TextInput::make('latitude')
@@ -63,6 +66,7 @@ class AddressResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Statut & Image')
+                            ->icon('heroicon-o-photo')
                             ->schema([
                                 Forms\Components\Toggle::make('is_active')
                                     ->label('Adresse active')
@@ -107,6 +111,8 @@ class AddressResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Statut actif'),

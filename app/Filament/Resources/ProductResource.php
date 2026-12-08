@@ -16,6 +16,8 @@ class ProductResource extends Resource
 {
     protected static ?string $model = Product::class;
     protected static ?string $navigationIcon = 'heroicon-o-shopping-bag';
+    protected static ?string $navigationGroup = 'Catalogue';
+    protected static ?int $navigationSort = 2;
     protected static ?string $modelLabel = 'Produit';
 
     public static function form(Form $form): Form
@@ -25,6 +27,7 @@ class ProductResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Informations Générales')
+                            ->icon('heroicon-o-shopping-bag')
                             ->schema([
                                 Forms\Components\TextInput::make('name')
                                     ->label('Nom du produit')
@@ -51,6 +54,7 @@ class ProductResource extends Resource
                             ])->columns(2),
 
                         Forms\Components\Section::make('Images')
+                            ->icon('heroicon-o-photo')
                             ->schema([
                                 Forms\Components\FileUpload::make('images')
                                     ->multiple()
@@ -62,6 +66,7 @@ class ProductResource extends Resource
                 Forms\Components\Group::make()
                     ->schema([
                         Forms\Components\Section::make('Statut & Prix')
+                            ->icon('heroicon-o-currency-dollar')
                             ->schema([
                                 Forms\Components\Toggle::make('is_active')
                                     ->label('Actif')
@@ -119,6 +124,8 @@ class ProductResource extends Resource
                     ->label('Actif')
                     ->boolean(),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 // Filtre par catégorie
                 Tables\Filters\SelectFilter::make('category')

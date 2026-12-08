@@ -21,6 +21,8 @@ class SocialResource extends Resource
     protected static ?string $model = Social::class;
 
     protected static ?string $navigationIcon = 'heroicon-o-share';
+    protected static ?string $navigationGroup = 'Site & identité';
+    protected static ?int $navigationSort = 4;
     
     protected static ?string $navigationLabel = 'Réseaux Sociaux';
 
@@ -29,6 +31,7 @@ class SocialResource extends Resource
         return $form
             ->schema([
                 Section::make('Lien de Réseau Social')
+                    ->icon('heroicon-o-share')
                     ->description('Configurez vos liens vers les plateformes sociales.')
                     ->schema([
                         TextInput::make('name')
@@ -86,6 +89,8 @@ class SocialResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Filtrer par statut')

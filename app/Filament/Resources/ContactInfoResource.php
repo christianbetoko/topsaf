@@ -19,6 +19,8 @@ class ContactInfoResource extends Resource
 
     // Icône qui apparaîtra dans le menu latéral
     protected static ?string $navigationIcon = 'heroicon-o-identification';
+    protected static ?string $navigationGroup = 'Contacts & adresses';
+    protected static ?int $navigationSort = 1;
     
     // Libellé dans le menu
     protected static ?string $navigationLabel = 'Infos de Contact';
@@ -28,6 +30,7 @@ class ContactInfoResource extends Resource
         return $form
             ->schema([
                 Section::make('Coordonnées')
+                    ->icon('heroicon-o-identification')
                     ->description('Remplissez les informations de contact ci-dessous.')
                     ->schema([
                         TextInput::make('address')
@@ -75,6 +78,8 @@ class ContactInfoResource extends Resource
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->striped()
+            ->defaultSort('created_at', 'desc')
             ->filters([
                 // Ajoute des filtres ici si nécessaire
             ])
