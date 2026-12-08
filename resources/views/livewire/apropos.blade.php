@@ -1,10 +1,10 @@
-<div class="about-page">
+<div class="about-page" lang="fr">
 	<style>
 		.about-page {
 			--about-ink: #173b46;
 			--about-teal: #087c78;
 			--about-mint: #eaf6f3;
-			--about-muted: #63777c;
+			--about-muted: #52676d;
 		}
 
 		.about-page .breadcrumbs {
@@ -87,8 +87,10 @@
 			max-width: 650px;
 			margin-bottom: 26px;
 			color: var(--about-muted);
-			font-size: 16px;
-			line-height: 1.9;
+			font-size: 17px;
+			line-height: 1.85;
+			text-align: justify;
+			hyphens: auto;
 		}
 
 		.about-page .about-contact-link {
@@ -230,14 +232,17 @@
 
 		.about-page .about-rich-content {
 			color: var(--about-muted);
-			font-size: 16px;
-			line-height: 1.9;
+			font-size: 17px;
+			line-height: 1.85;
+			text-align: justify;
+			hyphens: auto;
 		}
 
 		.about-page .about-rich-content p {
 			margin-bottom: 16px;
 			color: inherit;
 			line-height: inherit;
+			text-align: inherit;
 		}
 
 		.about-page .about-rich-content ul,
@@ -248,6 +253,7 @@
 
 		.about-page .about-rich-content li {
 			margin-bottom: 7px;
+			text-align: justify;
 		}
 
 		.about-page .about-rich-content.has-images img {
@@ -301,7 +307,10 @@
 		.about-page .about-principle-card p {
 			margin: 0;
 			color: var(--about-muted);
-			line-height: 1.8;
+			font-size: 16px;
+			line-height: 1.85;
+			text-align: justify;
+			hyphens: auto;
 		}
 
 		.about-page .about-history {
