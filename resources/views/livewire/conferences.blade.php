@@ -312,7 +312,7 @@
 		}
 	</style>
 
-	<div class="breadcrumbs site-breadcrumbs>
+	<div class="breadcrumbs site-breadcrumbs">
 		<div class="container">
 			<div class="row align-items-center">
 				<div class="col-lg-7 col-md-7 col-12">

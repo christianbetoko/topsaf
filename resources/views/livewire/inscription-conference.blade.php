@@ -1,7 +1,7 @@
 <div class="registration-page">
     {{-- Nothing in the world is as soft and yielding as water. --}}
        <!-- Breadcrumbs -->
-		<div class="breadcrumbs site-breadcrumbs>
+		<div class="breadcrumbs site-breadcrumbs">
 			<div class="container">
 				<div class="row align-items-center">
 					<!-- Breadcrumbs-Content -->
