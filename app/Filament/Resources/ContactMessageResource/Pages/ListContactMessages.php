@@ -14,6 +14,11 @@ class ListContactMessages extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
+            Actions\Action::make('exportPdf')
+                ->label('Exporter les messages en PDF')
+                ->icon('heroicon-o-document-arrow-down')
+                ->color('primary')
+                ->url(route('filament.admin.contact-messages.export-pdf')),
         ];
     }
 }

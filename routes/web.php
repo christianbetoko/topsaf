@@ -17,6 +17,7 @@ use App\Livewire\Contact;
 use App\Livewire\Evenements;
 use App\Livewire\Evenement;
 use App\Livewire\Temoignages;
+use App\Http\Middleware\RecordSiteVisit;
 
 /*
 |--------------------------------------------------------------------------
@@ -29,20 +30,22 @@ use App\Livewire\Temoignages;
 |
 */
 
-Route::get('/', Home::class)->name('home');
+Route::middleware(RecordSiteVisit::class)->group(function () {
+    Route::get('/', Home::class)->name('home');
 
-Route::get('/historique', History::class)->name('history');
-Route::get('/apropos', Apropos::class)->name('about');
-Route::get('/contact', Contact::class)->name('contact');
-Route::get('/temoignages', Temoignages::class)->name('testimolnials');
-Route::get('/nos-adresses', NosAdresses::class)->name('nos-adresses');
-Route::get('/formations', Formations::class)->name('formations');
-Route::get('/conferences', Conferences::class)->name('conferences');
-Route::get('/evenements', Evenements::class)->name('evenements');
-Route::get('/evenement/{slug}', Evenement::class)->name('evenement');
-Route::get('/conference/{slug}', SingleConference::class)->name('conference');
-Route::get('/produits', Produits::class)->name('produits');
-Route::get('/produit/{slug}', Produit::class)->name('produit');
-Route::get('/formation/{slug}', SingleFormation::class)->name('formation');
-Route::get('/inscription-formation/{slug}', InscriptionFormation::class)->name('inscription-formation');
-Route::get('/inscription-conference/{slug}', InscriptionConference::class)->name('inscription-conference');
+    Route::get('/historique', History::class)->name('history');
+    Route::get('/apropos', Apropos::class)->name('about');
+    Route::get('/contact', Contact::class)->name('contact');
+    Route::get('/temoignages', Temoignages::class)->name('testimolnials');
+    Route::get('/nos-adresses', NosAdresses::class)->name('nos-adresses');
+    Route::get('/formations', Formations::class)->name('formations');
+    Route::get('/conferences', Conferences::class)->name('conferences');
+    Route::get('/evenements', Evenements::class)->name('evenements');
+    Route::get('/evenement/{slug}', Evenement::class)->name('evenement');
+    Route::get('/conference/{slug}', SingleConference::class)->name('conference');
+    Route::get('/produits', Produits::class)->name('produits');
+    Route::get('/produit/{slug}', Produit::class)->name('produit');
+    Route::get('/formation/{slug}', SingleFormation::class)->name('formation');
+    Route::get('/inscription-formation/{slug}', InscriptionFormation::class)->name('inscription-formation');
+    Route::get('/inscription-conference/{slug}', InscriptionConference::class)->name('inscription-conference');
+});
