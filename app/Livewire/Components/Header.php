@@ -9,8 +9,8 @@ class Header extends Component
 {
     public function render()
     {
-        $contactInfo = ContactInfo::whereNotNull('phone')->first();
-        $enterprise = Enterprise::first();
+        $contactInfo = ContactInfo::general();
+        $enterprise = Enterprise::current();
 
         return view('livewire.components.header', compact('contactInfo', 'enterprise'   ));
     }

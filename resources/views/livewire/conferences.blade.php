@@ -7,19 +7,27 @@
             @if ($conferences->count())
                 <div class="grid">
                     @foreach ($conferences as $conference)
-                        <x-card :title="$conference->title" :url="route('conference', $conference->slug)" :image="$conference->image" icon="mic" :tag="$conference->_date ? \Carbon\Carbon::parse($conference->_date)->translatedFormat('j F Y') : null" wire:key="conference-{{ $conference->id }}">
-                            @if ($conference->description)<p>{{ \Illuminate\Support\Str::limit(strip_tags($conference->description), 130) }}</p>@endif
-                            <x-facts :rows="['pin' => $conference->location, 'tag' => $conference->price]" />
+                        <x-activity-card :item="$conference" route="conference" icon="mic" :image="$conference->image" wire:key="conference-{{ $conference->id }}">
                             <div class="btn-row"><a class="btn" href="{{ route('inscription-conference', $conference->slug) }}">S’inscrire</a></div>
-                        </x-card>
+                        </x-activity-card>
                     @endforeach
                 </div>
-                {{ $conferences->links() }}
             @else
                 <x-empty title="Aucune conférence programmée">Les prochaines dates seront publiées ici. En attendant, revivez nos <a href="{{ route('evenements') }}">derniers événements</a>.</x-empty>
             @endif
         </div>
     </section>
+    @if ($past->total())
+        <section class="section section-tight">
+            <div class="wrap">
+                <div class="section-head"><h2>Conférences passées</h2></div>
+                <div class="grid">
+                    @foreach ($past as $conference)<x-activity-card :item="$conference" route="conference" icon="mic" :image="$conference->image" level="h3" wire:key="past-{{ $conference->id }}" />@endforeach
+                </div>
+                {{ $past->links() }}
+            </div>
+        </section>
+    @endif
     <x-split :page="$page" name="about" flip tint />
     <x-part :page="$page" name="day" look="panel" />
     <x-album-row :title="$page->text('albums_title')" />

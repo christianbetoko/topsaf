@@ -1,25 +1,22 @@
 <?php
 
 namespace App\Livewire;
-namespace App\Livewire;
-use Carbon\Carbon;
-use Livewire\WithPagination;
+
+use App\Livewire\Concerns\SplitsSchedule;
+use App\Models\Event;
 use Livewire\Attributes\Title;
 use Livewire\Component;
-use App\Models\Event;
+
 #[Title('Revivez nos événements - TOP SANTÉ FUKANG')]
 class Evenements extends Component
 {
-     use WithPagination; // 2. Utiliser le trait
-    public function paginationView(): string
-    {
-        return 'partials.pagination';
-    }
+    use SplitsSchedule;
 
     public function render()
     {
-        $paginate=6;
-            $events=Event::orderBy('created_at','DESC')->where('is_active',true)->paginate($paginate);
-        return view('livewire.evenements', compact('events'));
+        // Un événement sans date est rangé avec les rencontres passées, comme avant
+        [$coming, $past] = Event::schedule(false);
+
+        return view('livewire.evenements', ['coming' => $coming, 'events' => $this->pageOf($past)]);
     }
 }

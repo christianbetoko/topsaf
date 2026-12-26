@@ -13,6 +13,7 @@ class EditEnterprise extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Actions\Action::make('open')->label('Voir sur le site')->icon('heroicon-o-arrow-top-right-on-square')->color('gray')->url(route('about'), true),
             Actions\DeleteAction::make(),
         ];
     }

@@ -1,7 +1,7 @@
 @extends('filament.exports.layout')
 @php
     use App\Support\Figures;
-    $lines = ['visites' => 'Pages vues', 'messages' => 'Messages reçus', 'formations' => 'Inscriptions aux formations', 'conferences' => 'Inscriptions aux conférences', 'abonnes' => 'Nouveaux abonnés'];
+    $lines = ['visites' => 'Pages vues', 'visiteurs' => 'Visiteurs (un par jour)', 'messages' => 'Messages reçus', 'formations' => 'Inscriptions aux formations', 'conferences' => 'Inscriptions aux conférences', 'abonnes' => 'Nouveaux abonnés'];
     $number = fn ($value) => number_format($value, 0, ',', ' ');
     $visits = Figures::series('visites', $days);
     $top = max(1, $visits->max());
@@ -31,7 +31,7 @@
     <h2>En ligne aujourd’hui</h2>
     <table class="list"><tbody>@foreach (array_chunk(Figures::published(), 2, true) as $pair)<tr>@foreach ($pair as $label => $value)<td width="38%">{{ $label }}</td><td class="num" width="12%"><strong>{{ $number($value) }}</strong></td>@endforeach</tr>@endforeach</tbody></table>
 
-    @foreach (['Inscrits par activité' => Figures::registrationsByActivity(), 'Produits par catégorie' => Figures::productsByCategory(), 'Villes les plus représentées' => Figures::addressesByCity()] as $heading => $rows)
+    @foreach (['Inscrits par activité' => Figures::registrationsByActivity(), 'Produits par catégorie' => Figures::productsByCategory(), 'Pages les plus vues' => Figures::topPages($days), 'Villes les plus représentées' => Figures::addressesByCity()] as $heading => $rows)
         @if ($rows->isNotEmpty())
             <h2>{{ $heading }}</h2>
             <table class="list"><tbody>@foreach ($rows as $label => $value)<tr><td width="42%">{{ $label }}</td><td class="num" width="8%"><strong>{{ $value }}</strong></td><td><div class="bar" style="width: {{ round(100 * $value / $rows->max()) }}%"></div></td></tr>@endforeach</tbody></table>

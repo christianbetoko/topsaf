@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Address;
 use App\Models\Page;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
 
 /**
  * Contenu d'une page prêt à afficher.
@@ -106,6 +107,24 @@ class PageContent
         $html = (string) str($html)->sanitizeHtml();
 
         return new HtmlString(preg_replace_callback('~href="(/(?!/)[^"]*)"~', fn ($m) => 'href="'.e(url(html_entity_decode($m[1]))).'"', $html));
+    }
+
+    /** Ancien texte simple ou texte mis en forme : toujours du HTML. */
+    public static function markup(string $text): string
+    {
+        return preg_match('~</?(p|div|br|h[1-6]|ul|ol|li|strong|em|b|i|u|a|blockquote|table|span)\b~i', $text) ? $text : '<p>'.nl2br(e($text), false).'</p>';
+    }
+
+    /** Description saisie dans l'administration, prête à afficher sans risque. */
+    public static function prose(?string $text): ?HtmlString
+    {
+        return blank($text) ? null : self::rich(self::markup($text));
+    }
+
+    /** Début d'une description, sans mise en forme. */
+    public static function excerpt(?string $text, int $length = 130): string
+    {
+        return Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', (string) $text)), ENT_QUOTES | ENT_HTML5))), $length);
     }
 
     /** Adresse d'un lien saisi : page du site, site extérieur, e-mail ou téléphone. */

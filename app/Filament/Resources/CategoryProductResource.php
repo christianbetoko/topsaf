@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\CategoryProductResource\Pages;
+use App\Filament\Support\Fields;
 use App\Models\CategoryProduct;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -15,6 +16,8 @@ use Illuminate\Support\Str;
 class CategoryProductResource extends Resource
 {
     protected static ?string $model = CategoryProduct::class;
+
+    protected static ?string $pluralModelLabel = 'Catégories de produits';
 
     protected static ?string $navigationIcon = 'heroicon-o-tag';
     protected static ?string $navigationGroup = 'Catalogue';
@@ -34,16 +37,9 @@ class CategoryProductResource extends Resource
                         Forms\Components\TextInput::make('name')
                             ->label('Nom de la catégorie')
                             ->required()
-                            ->maxLength(255)
-                            ->live(onBlur: true)
-                            ->afterStateUpdated(fn (Set $set, ?string $state) => $set('slug', Str::slug($state))),
+                            ->maxLength(255),
 
-                        Forms\Components\TextInput::make('slug')
-                            ->label('Slug')
-                            ->required()
-                            ->disabled()
-                            ->dehydrated()
-                            ->unique(CategoryProduct::class, 'slug', ignoreRecord: true),
+                        Fields::slug(),
                     ])->columns(2),
             ]);
     }

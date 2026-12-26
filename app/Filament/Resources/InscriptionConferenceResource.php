@@ -3,6 +3,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\InscriptionConferenceResource\Pages;
 use App\Models\InscriptionConference;
+use App\Support\WhatsApp;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -12,6 +13,10 @@ use Filament\Tables\Table;
 class InscriptionConferenceResource extends Resource
 {
     protected static ?string $model = InscriptionConference::class;
+
+    protected static ?string $modelLabel = 'inscription';
+
+    protected static ?string $pluralModelLabel = 'Inscriptions aux conférences';
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
     protected static ?string $navigationGroup = 'Inscriptions';
@@ -32,24 +37,25 @@ class InscriptionConferenceResource extends Resource
                             ->label('Conférence concernée')
                             ->disabled(),
 
-                        Forms\Components\TextInput::make('code_parrain')
-                            ->label('Code Parrain')
-                            ->placeholder('Aucun code utilisé')
-                            ->disabled(),
-
                         Forms\Components\TextInput::make('prenom')->label('Prénom')->disabled(),
                         Forms\Components\TextInput::make('nom')->label('Nom')->disabled(),
                         Forms\Components\TextInput::make('postnom')->label('Postnom')->disabled(),
                         Forms\Components\TextInput::make('sexe')->label('Sexe')->disabled(),
                         
                         Forms\Components\TextInput::make('email')->label('Email')->disabled(),
-                        Forms\Components\TextInput::make('telephone')->label('Téléphone')->disabled(),
+                        Forms\Components\TextInput::make('telephone')->label('Contact WhatsApp')->disabled(),
                         
                         Forms\Components\Textarea::make('adresse')
                             ->label('Adresse de résidence')
                             ->disabled()
                             ->columnSpanFull(),
                     ])->columns(2),
+                Forms\Components\Section::make('Parrain')->icon('heroicon-o-users')->columns(2)->schema([
+                    Forms\Components\TextInput::make('code_parrain')->label('Code parrain')->disabled(),
+                    Forms\Components\TextInput::make('nom_parrain')->label('Nom')->disabled(),
+                    Forms\Components\TextInput::make('postnom_parrain')->label('Post-nom')->disabled(),
+                    Forms\Components\TextInput::make('whatsapp_parrain')->label('Contact WhatsApp')->disabled(),
+                ]),
             ]);
     }
 
@@ -71,9 +77,10 @@ class InscriptionConferenceResource extends Resource
                     ->copyable()
                     ->searchable(),
 
-                Tables\Columns\TextColumn::make('telephone')
-                    ->label('Tél.')
-                    ->searchable(),
+                Tables\Columns\TextColumn::make('telephone')->label('Contact WhatsApp')->searchable()->icon('heroicon-m-chat-bubble-left-ellipsis')
+                    ->url(fn ($record) => WhatsApp::url($record->telephone, 'Bonjour '.$record->prenom.', '), true),
+
+                Tables\Columns\TextColumn::make('parrain')->label('Parrain')->state(fn ($record) => trim($record->code_parrain.' '.$record->sponsor()))->toggleable(),
 
                 Tables\Columns\TextColumn::make('created_at')
                     ->label('Date d\'inscription')

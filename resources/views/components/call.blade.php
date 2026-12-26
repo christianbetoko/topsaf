@@ -5,7 +5,8 @@
         <h2>{{ $title }}</h2>
         @if ($text)<p class="lead">{{ $text }}</p>@endif
         <div class="btn-row">
-            <a class="btn btn-green" href="{{ route('contact') }}"><x-picto name="chat" />Nous contacter</a>
+            <x-whatsapp>Écrire sur WhatsApp</x-whatsapp>
+            <a class="btn btn-ghost" href="{{ route('contact') }}"><x-picto name="chat" />Nous contacter</a>
             <a class="btn btn-ghost" href="{{ route('nos-adresses') }}"><x-picto name="pin" />Voir nos adresses</a>
         </div>
     </div>

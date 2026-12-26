@@ -66,6 +66,10 @@ class EditPage extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            Action::make('phone')->label('Aperçu téléphone')->icon('heroicon-o-device-phone-mobile')->color('gray')
+                ->modalHeading('Aperçu sur téléphone')->modalDescription('La page telle qu’elle est enregistrée. Faites défiler l’écran.')->modalWidth('md')->modalSubmitAction(false)->modalCancelActionLabel('Fermer')
+                ->modalContent(fn () => view('filament.phone', ['url' => $this->getRecord()->url()]))
+                ->visible(fn () => $this->getRecord()->url() !== null && $this->getRecord()->is_active),
             Action::make('open')->label('Voir la page')->icon('heroicon-o-arrow-top-right-on-square')->color('gray')->url(fn () => $this->getRecord()->url(), true)->visible(fn () => $this->getRecord()->url() !== null && $this->getRecord()->is_active),
             DeleteAction::make()->visible(fn () => $this->getRecord()->key === null),
         ];

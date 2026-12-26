@@ -856,3 +856,26 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 /* Les anneaux qui tournent ne doivent pas élargir la page sur téléphone */
 main { overflow-x: clip; }
+
+/* Contacts, échéances et inscriptions */
+.btn-small { min-height: 42px; padding: 7px 18px; font-size: .96rem; }
+.slogan { margin-top: 10px; color: var(--green-text); font: 700 1.12rem/1.4 var(--display); }
+.foot .slogan { margin: 18px 0 0; color: #fff; }
+.contact-main { display: grid; gap: 18px; }
+.contact-main li { padding: clamp(24px, 3vw, 36px); border-radius: 28px; background: #0348ad; color: #dbe8fb; }
+.contact-main strong { display: block; color: #fff; }
+.contact-main .phone { display: block; margin-top: 6px; color: #fff; font: 800 clamp(1.5rem, 2.6vw, 2rem)/1.2 var(--display); }
+.contact-main p { margin-top: 12px; }
+.contact-main .btn-row { margin-top: 22px; }
+.contact-list strong { color: var(--ink); }
+.contact-list .btn { margin-top: 4px; }
+.city .who { display: block; margin-top: 4px; font-size: .96rem; }
+.city-links { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
+.due { display: inline-flex; margin-top: 18px; padding: 7px 18px; border-radius: 40px; background: var(--green); color: #04122b; font-weight: 700; }
+.due.is-past { background: var(--tint); color: var(--ink); }
+.card:not(.is-past) .tag:not(:empty) { font-weight: 700; }
+.card.is-past .card-img img { filter: grayscale(.75); }
+.section-tight { padding-top: 0; }
+.home-duo { margin-bottom: clamp(64px, 8vw, 120px); }
+.bar .fa-whatsapp { font-size: 1.2em; }
+select.input { appearance: auto; }

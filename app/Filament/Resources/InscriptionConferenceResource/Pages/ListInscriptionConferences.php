@@ -14,8 +14,7 @@ class ListInscriptionConferences extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
-            Exports::button('inscriptions-conferences'),
+            ...Exports::buttons('inscriptions-conferences'),
         ];
     }
 }

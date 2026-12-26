@@ -6,11 +6,13 @@
             <div class="detail-img">@if ($conference->image)<img src="{{ asset('storage/' . $conference->image) }}" alt="{{ $conference->title }}" fetchpriority="high">@else<x-picto name="mic" />@endif</div>
             <div>
                 <h2>{{ $page->text('detail_title') }}</h2>
-                <x-facts :rows="['calendar' => $conference->_date ? \Carbon\Carbon::parse($conference->_date)->translatedFormat('j F Y') : null, 'pin' => $conference->location, 'tag' => $conference->price]" />
-                @if ($conference->description)<div class="prose" style="margin-top:24px">{!! nl2br(e($conference->description)) !!}</div>@endif
+                @if ($conference->countdown())<p @class(['due', 'is-past' => $conference->isPast()])>{{ $conference->countdown() }}</p>@endif
+                <x-facts :rows="['calendar' => $conference->dateLabel(), 'pin' => $conference->location, 'tag' => $conference->price]" />
+                @if ($conference->description)<div class="prose" style="margin-top:24px">{{ \App\Support\PageContent::prose($conference->description) }}</div>@endif
                 <div class="btn-row">
-                    @if (! $conference->_date || \Carbon\Carbon::parse($conference->_date)->gte(today()))
+                    @if (! $conference->isPast())
                         <a class="btn" href="{{ route('inscription-conference', $conference->slug) }}">S’inscrire</a>
+                        <x-whatsapp :message="'Bonjour, je souhaite des informations sur : ' . $conference->title" />
                     @else
                         <a class="btn" href="{{ route('conferences') }}">Voir les prochaines dates</a>
                     @endif

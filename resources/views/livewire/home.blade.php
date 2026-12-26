@@ -78,7 +78,9 @@
                         <x-badge-icon name="mic" /><h3>{{ $page->text('bbs_title') }}</h3>
                         <p>{{ $page->text('bbs_text') }}</p>
                         @if ($nextConference)
-                            <a class="link" href="{{ route('conference', $nextConference->slug) }}">Prochaine rencontre : {{ \Carbon\Carbon::parse($nextConference->_date)->translatedFormat('j F Y') }}</a>
+                            <a class="link" href="{{ route('conference', $nextConference->slug) }}">Prochaine rencontre : {{ $nextConference->dateLabel() }}</a>
+                        @elseif ($nextEvent)
+                            <a class="link" href="{{ route('evenement', $nextEvent->slug) }}">Prochaine rencontre : {{ $nextEvent->dateLabel() }}</a>
                         @else
                             <a class="link" href="{{ route('evenements') }}">Revivre nos événements</a>
                         @endif
@@ -92,6 +94,8 @@
         <ul class="pillars">@foreach ($page->list('pillars') as $item)<li><x-badge-icon :name="$item['icon'] ?? 'check'" />{{ $item['title'] ?? '' }}</li>@endforeach</ul>
         <div class="btn-row"><a class="btn" href="{{ route('about') }}">Mieux nous connaître</a></div>
     </x-split>
+
+    @if ($enterprise?->mission || $enterprise?->vision)<x-mission :enterprise="$enterprise" class="home-duo" />@endif
 
     @if ($products->isNotEmpty())
         <section class="section section-tint">

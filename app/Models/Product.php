@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasOptionalTitle;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
     use HasFactory;
+    use HasOptionalTitle;
+
     protected $fillable = [
         'name',
         'slug',
@@ -35,5 +38,15 @@ class Product extends Model
         $price = (float) $this->price;
 
         return trim(number_format($price, floor($price) === $price ? 0 : 2, ',', "\u{202f}").' '.$this->devise);
+    }
+
+    public static function untitled(): string
+    {
+        return 'Produit';
+    }
+
+    public static function titleField(): string
+    {
+        return 'name';
     }
 }

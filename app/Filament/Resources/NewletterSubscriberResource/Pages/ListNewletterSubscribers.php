@@ -13,7 +13,7 @@ class ListNewletterSubscribers extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Exports::button('abonnes'),
+            ...Exports::buttons('abonnes'),
         ];
     }
 }

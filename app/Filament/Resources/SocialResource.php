@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\SocialResource\Pages;
+use App\Filament\Support\Fields;
 use App\Models\Social;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -19,6 +20,10 @@ use Filament\Tables\Columns\IconColumn;
 class SocialResource extends Resource
 {
     protected static ?string $model = Social::class;
+
+    protected static ?string $modelLabel = 'réseau social';
+
+    protected static ?string $pluralModelLabel = 'Réseaux sociaux';
 
     protected static ?string $navigationIcon = 'heroicon-o-share';
     protected static ?string $navigationGroup = 'Site & identité';
@@ -40,12 +45,7 @@ class SocialResource extends Resource
                             ->required()
                             ->maxLength(255),
 
-                        TextInput::make('url')
-                            ->label('URL du profil')
-                            ->url() // Valide que c'est un lien correct
-                            ->placeholder('https://...')
-                            ->required()
-                            ->maxLength(255),
+                        Fields::web('url', 'Lien du profil', 'https://www.facebook.com/…'),
 
                         TextInput::make('icon')
                             ->label('Classe de l\'icône')

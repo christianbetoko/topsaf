@@ -26,6 +26,7 @@
                     <img src="{{ \App\Models\Enterprise::logoUrl($enterprise) }}" alt="" width="52" height="52">
                     @if ($enterprise?->logo2)<img src="{{ \App\Models\Enterprise::logoUrl($enterprise, 'logo2') }}" alt="" width="72" height="52">@endif
                 </a>
+                @if ($enterprise?->slogan)<p class="slogan">{{ $enterprise->slogan }}</p>@endif
                 <p>{{ $common->text('footer_text') }}</p>
                 @if ($socials->isNotEmpty())
                     <ul class="socials">
@@ -59,7 +60,7 @@
             <div>
                 <h2>Nous joindre</h2>
                 <ul>
-                    @if ($contactInfo?->phone)<li><a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactInfo->phone) }}">{{ $contactInfo->phone }}</a></li>@endif
+                    @if ($whatsapp = \App\Support\WhatsApp::url($contactInfo?->whatsappNumber()))<li><a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp" aria-hidden="true"></i> {{ \App\Support\WhatsApp::pretty($contactInfo->whatsappNumber()) }}</a></li>@endif
                     @if ($contactInfo?->email)<li><a href="mailto:{{ $contactInfo->email }}">{{ $contactInfo->email }}</a></li>@endif
                     <li><a href="{{ route('nos-adresses') }}">Toutes nos adresses</a></li>
                 </ul>

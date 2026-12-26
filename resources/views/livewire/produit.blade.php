@@ -17,10 +17,10 @@
             <div>
                 <div class="detail-side" style="position:static">
                     @if (filled($produit->price))<p class="price">{{ $produit->priceLabel() }}</p>@endif
-                    <p><strong style="color:var(--ink)">{{ $produit->stock > 0 ? 'En stock' : 'Rupture de stock' }}</strong></p>
+                    @if ($produit->stock !== null)<p><strong style="color:var(--ink)">{{ $produit->stock > 0 ? 'En stock' : 'Rupture de stock' }}</strong></p>@endif
                 </div>
-                @if ($produit->description)<div class="prose" style="margin-top:24px">{!! $produit->description !!}</div>@endif
-                <div class="btn-row"><a class="btn" href="{{ route('contact') }}">Demander ce produit</a><x-share :title="trim($produit->name)" /></div>
+                @if ($produit->description)<div class="prose" style="margin-top:24px">{{ \App\Support\PageContent::prose($produit->description) }}</div>@endif
+                <div class="btn-row"><x-whatsapp :message="'Bonjour, je souhaite commander : ' . trim($produit->name)">Commander sur WhatsApp</x-whatsapp><a class="btn btn-line" href="{{ route('contact') }}">Demander ce produit</a><x-share :title="trim($produit->name)" /></div>
                 <x-health-note />
             </div>
         </div>

@@ -3,17 +3,21 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\TemoignageResource\Pages;
+use App\Filament\Support\Fields;
 use App\Models\Temoignage;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Support\Str;
 
 class TemoignageResource extends Resource
 {
     protected static ?string $model = Temoignage::class;
+
+    protected static ?string $modelLabel = 'témoignage';
+
+    protected static ?string $pluralModelLabel = 'Témoignages';
 
     protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-bottom-center-text';
     protected static ?string $navigationGroup = 'Contenus';
@@ -32,16 +36,7 @@ class TemoignageResource extends Resource
                             ->schema([
                                 Forms\Components\TextInput::make('name')
                                     ->label('Nom complet')
-                                    ->required()
-                                    ->live(onBlur: true)
-                                    ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => 
-                                        $operation === 'create' ? $set('slug', Str::slug($state)) : null),
-
-                                Forms\Components\TextInput::make('slug')
-                                    ->disabled()
-                                    ->dehydrated()
-                                    ->required()
-                                    ->unique(Temoignage::class, 'slug', ignoreRecord: true),
+                                    ->required(),
 
                                 Forms\Components\TextInput::make('job')
                                     ->label('Profession / Titre'),
@@ -51,23 +46,22 @@ class TemoignageResource extends Resource
 
                                 Forms\Components\Textarea::make('content')
                                     ->label('Le témoignage')
-                                    ->rows(5)
+                                    ->rows(5)->autosize()
                                     ->columnSpanFull(),
-                                    Forms\Components\TextInput::make('youtube_url')
-                                    ->label('Lien YouTube (Optional)'),
+                                    Fields::web('youtube_url', 'Lien YouTube'),
                             ])->columns(2),
 
                         Forms\Components\Section::make('Réseaux Sociaux & Liens')
                             ->icon('heroicon-o-share')
                             ->description('Liens vers les profils sociaux du témoin')
                             ->schema([
-                                Forms\Components\TextInput::make('website')->url()->prefix('https://'),
-                                Forms\Components\TextInput::make('facebook')->url(),
-                                Forms\Components\TextInput::make('linkedin')->url(),
-                                Forms\Components\TextInput::make('twitter')->label('X (Twitter)')->url(),
-                                Forms\Components\TextInput::make('instagram')->url(),
-                                Forms\Components\TextInput::make('tiktok')->url(),
-                                Forms\Components\TextInput::make('youtube')->url(),
+                                Fields::web('website', 'Site web', 'https://…'),
+                                Fields::web('facebook', 'Facebook', 'https://…'),
+                                Fields::web('linkedin', 'LinkedIn', 'https://…'),
+                                Fields::web('twitter', 'X (Twitter)', 'https://…'),
+                                Fields::web('instagram', 'Instagram', 'https://…'),
+                                Fields::web('tiktok', 'TikTok', 'https://…'),
+                                Fields::web('youtube', 'YouTube', 'https://…'),
                             ])->columns(2),
                     ])->columnSpan(['lg' => 2]),
 

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\SlideResource\Pages;
+use App\Filament\Support\Fields;
 use App\Models\Slide;
 use Filament\Forms;
 use Filament\Forms\Form;
@@ -21,6 +22,10 @@ use Filament\Tables\Columns\ToggleColumn;
 class SlideResource extends Resource
 {
     protected static ?string $model = Slide::class;
+
+    protected static ?string $modelLabel = 'diapositive';
+
+    protected static ?string $pluralModelLabel = 'Diapositives';
 
     protected static ?string $navigationIcon = 'heroicon-o-photo';
     protected static ?string $navigationGroup = 'Site & identité';
@@ -44,7 +49,8 @@ class SlideResource extends Resource
                         Textarea::make('description')
                             ->label('Description courte')
                             ->rows(3)
-                            ->maxLength(255),
+                            ->autosize()
+                            ->maxLength(1000),
                     ])->columnSpan(2),
 
                 Section::make('Statut')
@@ -63,10 +69,7 @@ class SlideResource extends Resource
                             ->label('Image de fond')
                             ->image(),
                         
-                        TextInput::make('video_url')
-                            ->label('URL Vidéo (Optionnel)')
-                            ->url()
-                            ->placeholder('Ex: https://youtube.com/...'),
+                        Fields::web('video_url', 'Lien vidéo'),
                     ])->columnSpan(2),
 
                 Section::make('Bouton d\'action (CTA)')
@@ -76,10 +79,7 @@ class SlideResource extends Resource
                             ->label('Texte du bouton')
                             ->placeholder('Ex: En savoir plus'),
                         
-                        TextInput::make('url')
-                            ->label('Lien du bouton')
-                            ->url()
-                            ->placeholder('https://...'),
+                        Fields::web('url', 'Lien du bouton', '/formations ou https://…'),
                     ])->columns(2)->columnSpanFull(),
             ])->columns(3);
     }

@@ -30,6 +30,11 @@ class Dashboard extends BaseDashboard
             Action::make('report')->label('Rapport PDF')->icon('heroicon-o-document-chart-bar')
                 ->action(fn () => $this->redirect(route('filament.admin.report', ['periode' => Figures::days($this->filters['periode'] ?? 30)]))),
             ActionGroup::make(array_map(
+                fn (string $type, array $export) => Action::make('excel-'.$type)->label($export['title'])->icon('heroicon-o-table-cells')->url(route('filament.admin.export-excel', $type)),
+                array_keys(Exports::all()),
+                Exports::all(),
+            ))->label('Données en Excel')->icon('heroicon-o-table-cells')->color('success')->button(),
+            ActionGroup::make(array_map(
                 fn (string $type, array $export) => Action::make($type)->label($export['title'])->icon('heroicon-o-document-arrow-down')->url(route('filament.admin.export', $type)),
                 array_keys(Exports::all()),
                 Exports::all(),

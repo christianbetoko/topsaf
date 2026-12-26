@@ -44,16 +44,16 @@ class Emails
 
     public static function contact(ContactMessage $contact): void
     {
-        self::send($contact->email, new SiteMail('contact-visitor', 'Nous avons bien reçu votre message', ['contact' => $contact], self::house()));
-        self::send(self::inbox(), new SiteMail('contact-team', 'Nouveau message : '.$contact->subject, ['contact' => $contact], new Address($contact->email, $contact->name)));
+        $contact->email && self::send($contact->email, new SiteMail('contact-visitor', 'Nous avons bien reçu votre message', ['contact' => $contact], self::house()));
+        self::send(self::inbox(), new SiteMail('contact-team', 'Nouveau message : '.$contact->subject, ['contact' => $contact], $contact->email ? new Address($contact->email, $contact->name) : self::house()));
     }
 
     /** @param  array<string, ?string>  $activity  Lignes à afficher sur la formation ou la conférence */
     public static function registration(InscriptionFormation|InscriptionConference $person, string $activityTitle, array $activity, string $url): void
     {
         $data = ['person' => $person, 'activityTitle' => $activityTitle, 'activity' => $activity, 'activityUrl' => $url];
-        self::send($person->email, new SiteMail('registration-visitor', 'Votre inscription est enregistrée', $data, self::house()));
-        self::send(self::inbox(), new SiteMail('registration-team', 'Nouvelle inscription : '.$activityTitle, $data, new Address($person->email, trim($person->prenom.' '.$person->nom))));
+        $person->email && self::send($person->email, new SiteMail('registration-visitor', 'Votre inscription est enregistrée', $data, self::house()));
+        self::send(self::inbox(), new SiteMail('registration-team', 'Nouvelle inscription : '.$activityTitle, $data, $person->email ? new Address($person->email, trim($person->prenom.' '.$person->nom)) : self::house()));
     }
 
     public static function welcome(NewletterSubscriber $subscriber): void

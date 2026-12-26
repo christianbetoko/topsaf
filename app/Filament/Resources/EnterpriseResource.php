@@ -4,6 +4,8 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\EnterpriseResource\Pages;
 use App\Models\Enterprise;
+use App\Filament\Support\Fields;
+use Filament\Forms\Components\Group;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -11,16 +13,18 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Section;
-use Filament\Forms\Components\Grid;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Columns\ImageColumn;
 
 class EnterpriseResource extends Resource
 {
     protected static ?string $model = Enterprise::class;
+
+    protected static ?string $modelLabel = 'entreprise';
+
+    protected static ?string $pluralModelLabel = 'Entreprise';
 
     protected static ?string $navigationIcon = 'heroicon-o-building-office-2';
     protected static ?string $navigationGroup = 'Site & identité';
@@ -30,66 +34,31 @@ class EnterpriseResource extends Resource
 
     public static function form(Form $form): Form
     {
-        return $form
-            ->schema([
-                // Section 1 : Informations Générales
-                Section::make('Identité de l\'entreprise')
-                    ->icon('heroicon-o-building-office-2')
-                    ->schema([
-                        TextInput::make('name')
-                            ->label('Nom de l\'entreprise')
-                            ->required()
-                            ->maxLength(255),
-                        TextInput::make('slogan')
-                            ->label('Slogan')
-                            ->maxLength(255),
-                        TextInput::make('about')
-                            ->label('En bref (About)')
-                            ->maxLength(255)
-                            ->columnSpanFull(),
-                    ])->columns(2),
+        $text = fn (string $name, string $label, string $where, int $rows = 3) => Textarea::make($name)->label($label)->rows($rows)->autosize()->maxLength(5000)->live(onBlur: true)->helperText($where);
 
-                // Section 2 : Vision & Mission
-                Section::make('Stratégie')
-                    ->icon('heroicon-o-light-bulb')
-                    ->schema([
-                        TextInput::make('mission')
-                            ->label('Notre Mission'),
-                        TextInput::make('vision')
-                            ->label('Notre Vision'),
-                    ])->columns(2),
-
-                // Section 3 : Contenu Riche
-                Section::make('Détails')
-                    ->icon('heroicon-o-document-text')
-                    ->schema([
-                        RichEditor::make('description')
-                            ->label('Description détaillée')
-                            ->columnSpanFull(),
-                        RichEditor::make('historique')
-                            ->label('Historique de l\'entreprise')
-                            ->columnSpanFull(),
-                    ]),
-
-                // Section 4 : Médias (Logos)
-                Section::make('Identité Visuelle')
-                    ->icon('heroicon-o-photo')
-                    ->description('Téléchargez les différentes versions du logo.')
-                    ->schema([
-                        FileUpload::make('logo')
-                            ->label('Logo Principal')
-                            ->image()
-                            ,
-                        FileUpload::make('logo_sans_fond')
-                            ->label('Logo (Fond transparent)')
-                            ->image()
-                            ,
-                        FileUpload::make('logo2')
-                            ->label('Logo Secondaire')
-                            ->image()
-                            ,
-                    ])->columns(3),
-            ]);
+        return $form->columns(3)->schema([
+            Group::make()->columnSpan(['lg' => 2])->schema([
+                Section::make('Identité')->icon('heroicon-o-building-office-2')->schema([
+                    TextInput::make('name')->label('Nom de l’entreprise')->maxLength(255)->live(onBlur: true)->helperText('Affiché dans « Qui sommes-nous ».'),
+                    $text('slogan', 'Slogan', 'Affiché dans « Qui sommes-nous » et en bas de toutes les pages.', 2),
+                    $text('about', 'En bref', 'Affiché dans « Qui sommes-nous », sous le nom.'),
+                ]),
+                Section::make('Mission et vision')->icon('heroicon-o-light-bulb')->schema([
+                    $text('mission', 'Notre mission', 'Affichée à l’accueil et dans « Qui sommes-nous ».'),
+                    $text('vision', 'Notre vision', 'Affichée à l’accueil et dans « Qui sommes-nous ».'),
+                ]),
+                Section::make('Présentation et histoire')->icon('heroicon-o-document-text')->schema([
+                    Fields::rich('description', 'Présentation complète')->helperText('Affichée dans « Qui sommes-nous ».'),
+                    Fields::rich('historique', 'Histoire de l’entreprise')->helperText('Affichée dans « Notre histoire ».'),
+                ]),
+                Section::make('Logos')->icon('heroicon-o-photo')->columns(3)->schema([
+                    FileUpload::make('logo')->label('Logo principal')->image(),
+                    FileUpload::make('logo_sans_fond')->label('Logo sans fond')->image(),
+                    FileUpload::make('logo2')->label('Logo du partenaire')->image(),
+                ]),
+            ]),
+            Fields::previewColumn('enterprise'),
+        ]);
     }
 
     public static function table(Table $table): Table

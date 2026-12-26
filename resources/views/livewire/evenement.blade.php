@@ -7,8 +7,10 @@
             <div class="detail-img">@if ($images)<img src="{{ asset('storage/' . $images[0]) }}" alt="{{ $event->title }}" fetchpriority="high">@else<x-picto name="calendar" />@endif</div>
             <div>
                 <h2>{{ $page->text('detail_title') }}</h2>
-                @if ($event->description)<div class="prose" style="margin-top:22px">{!! $event->description !!}</div>@endif
-                <div class="btn-row"><a class="btn" href="{{ route('evenements') }}">Tous les événements</a><x-share :title="$event->title" /></div>
+                @if ($event->countdown())<p @class(['due', 'is-past' => $event->isPast()])>{{ $event->countdown() }}</p>@endif
+                <x-facts :rows="['calendar' => $event->dateLabel(), 'pin' => $event->location]" />
+                @if ($event->description)<div class="prose" style="margin-top:22px">{{ \App\Support\PageContent::prose($event->description) }}</div>@endif
+                <div class="btn-row">@if ($event->startsOn() && ! $event->isPast())<x-whatsapp :message="'Bonjour, je souhaite participer à : ' . $event->title">Participer</x-whatsapp>@endif<a class="btn btn-line" href="{{ route('evenements') }}">Tous les événements</a><x-share :title="$event->title" /></div>
             </div>
         </div>
     </section>

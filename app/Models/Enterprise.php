@@ -23,6 +23,12 @@ class Enterprise extends Model
         'logo2',
     ];
 
+    /** Fiche affichée sur le site : la dernière modifiée, s'il en existe plusieurs. */
+    public static function current(): ?self
+    {
+        return static::orderByDesc('updated_at')->orderByDesc('id')->first();
+    }
+
     /** Fichiers d'origine, trop petits pour être nets : le site montre leur version vectorielle. */
     private const REDRAWN = [
         '5086350286983ff2d474e00495c7742b' => 'topsaf',

@@ -8,8 +8,8 @@
             <div>
                 <h2>{{ $page->text('detail_title') }}</h2>
                 <x-facts :rows="['calendar' => $dates, 'clock' => $formation->duration, 'pin' => $formation->location, 'user' => $formation->instructor, 'tag' => $formation->price, 'check' => $formation->code ? 'Code ' . $formation->code : null]" />
-                @if ($formation->description)<div class="prose" style="margin-top:24px">{!! nl2br(e($formation->description)) !!}</div>@endif
-                <div class="btn-row"><a class="btn" href="{{ route('inscription-formation', $formation->slug) }}">S’inscrire</a><x-share :title="$formation->title" /></div>
+                @if ($formation->description)<div class="prose" style="margin-top:24px">{{ \App\Support\PageContent::prose($formation->description) }}</div>@endif
+                <div class="btn-row"><a class="btn" href="{{ route('inscription-formation', $formation->slug) }}">S’inscrire</a><x-whatsapp :message="'Bonjour, je souhaite des informations sur : ' . $formation->title" /><x-share :title="$formation->title" /></div>
             </div>
         </div>
     </section>

@@ -13,7 +13,7 @@
 <div class="head">
 <div class="bar">
     <div class="wrap bar-in">
-        @if ($contactInfo?->phone)<a href="tel:{{ preg_replace('/[^0-9+]/', '', $contactInfo->phone) }}"><x-picto name="phone" />{{ trim($contactInfo->phone) }}</a>@endif
+        @if ($whatsapp = \App\Support\WhatsApp::url($contactInfo?->whatsappNumber()))<a href="{{ $whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa fa-whatsapp" aria-hidden="true"></i>{{ \App\Support\WhatsApp::pretty($contactInfo->whatsappNumber()) }}</a>@endif
         @if ($contactInfo?->email)<a class="bar-mail" href="mailto:{{ $contactInfo->email }}"><x-picto name="mail" /><span>{{ $contactInfo->email }}</span></a>@endif
         <div class="bar-tools">
             <a href="{{ \App\Http\Middleware\SiteLanguage::urlFor($english ? 'fr' : 'en') }}" hreflang="{{ $english ? 'fr' : 'en' }}" lang="{{ $english ? 'fr' : 'en' }}"><x-picto name="globe" />{{ $english ? 'Français' : 'English' }}</a>

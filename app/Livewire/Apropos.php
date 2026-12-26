@@ -10,7 +10,7 @@ class Apropos extends Component
 {
     public function render()
     {
-        $enterprise = Enterprise::first();
+        $enterprise = Enterprise::current();
         return view('livewire.apropos', compact('enterprise'));
     
     }

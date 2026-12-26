@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\StatResource\Pages;
 use App\Models\Stat;
+use App\Support\Figures;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -14,11 +15,15 @@ class StatResource extends Resource
 {
     protected static ?string $model = Stat::class;
 
+    protected static ?string $modelLabel = 'chiffre';
+
+    protected static ?string $pluralModelLabel = 'Chiffres affichés sur le site';
+
     protected static ?string $navigationIcon = 'heroicon-o-chart-bar';
     protected static ?string $navigationGroup = 'Site & identité';
     protected static ?int $navigationSort = 3;
     
-    protected static ?string $navigationLabel = 'Statistiques';
+    protected static ?string $navigationLabel = 'Chiffres affichés sur le site';
 
     public static function form(Form $form): Form
     {
@@ -33,7 +38,15 @@ class StatResource extends Resource
                             ->placeholder('Ex: Clients satisfaits')
                             ->maxLength(255),
 
+                        Forms\Components\Select::make('source')
+                            ->label('D’où vient ce chiffre ?')
+                            ->options(Figures::SOURCES)
+                            ->placeholder('Je le saisis moi-même')
+                            ->live()
+                            ->helperText('Choisissez une source pour afficher le vrai chiffre, mis à jour par le site.'),
+
                         Forms\Components\TextInput::make('value')
+                            ->visible(fn (Forms\Get $get) => blank($get('source')))
                             ->label('Valeur numérique')
                             ->numeric()
                             ->default(0)
@@ -57,8 +70,11 @@ class StatResource extends Resource
                     ->searchable()
                     ->sortable(),
 
+                Tables\Columns\TextColumn::make('source')->label('Origine')->formatStateUsing(fn (string $state) => 'Réel : '.(Figures::SOURCES[$state] ?? $state))->placeholder('Saisi à la main'),
+
                 Tables\Columns\TextColumn::make('value')
                     ->label('Valeur')
+                    ->state(fn (Stat $record) => $record->shown())
                     ->badge() // Affiche la valeur dans un petit badge pour le style
                     ->color('primary')
                     ->sortable(),

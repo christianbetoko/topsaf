@@ -14,8 +14,11 @@
                         <ul>
                             @foreach ($addresses as $address)
                                 <li>
-                                    <div><strong>{{ trim($address->name) }}</strong>{{ trim((string) $address->address) }}</div>
+                                    <div><strong>{{ trim($address->name) }}</strong>{{ trim((string) $address->address) }}@if ($address->contact_name)<span class="who">{{ $address->contact_name }}</span>@endif</div>
+                                    <div class="city-links">
+                                    @if ($number = $address->whatsappNumber())<x-whatsapp :number="$number" look="btn btn-small btn-green" :aria-label="'WhatsApp, ' . trim($address->name)">WhatsApp</x-whatsapp>@endif
                                     <a class="link" href="{{ $address->mapUrl() }}" target="_blank" rel="noopener noreferrer" aria-label="Itinéraire vers {{ trim($address->name) }}"><i class="fa fa-map-marker" aria-hidden="true"></i> Itinéraire</a>
+                                    </div>
                                 </li>
                             @endforeach
                         </ul>

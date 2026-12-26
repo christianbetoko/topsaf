@@ -1,6 +1,6 @@
 {{-- Mise en page commune des e-mails : tableaux et styles en ligne, pour Gmail, Outlook et mobiles --}}
 @php
-    $contactInfo = \App\Models\ContactInfo::first();
+    $contactInfo = \App\Models\ContactInfo::general();
     $logo = isset($message) ? $message->embed(public_path('assets/img/logo-mail.png')) : asset('assets/img/logo-mail.png');
 @endphp
 <!DOCTYPE html>

@@ -27,13 +27,15 @@ trait WithAlerts
     {
         return [
             'required' => 'Ce champ est obligatoire.',
+            'required_without' => 'Indiquez un numéro WhatsApp ou une adresse e-mail.',
+            'regex' => 'Indiquez un numéro complet, par exemple +243 999 873 169.',
             'email' => 'Indiquez une adresse e-mail valide.',
             'max' => 'Ce champ est trop long (:max caractères au plus).',
             'date' => 'Indiquez une date valide.',
             'before' => 'La date de naissance doit être passée.',
             'in' => 'Choisissez une des réponses proposées.',
             'email.unique' => 'Cette adresse e-mail est déjà inscrite.',
-            'telephone.unique' => 'Ce numéro de téléphone est déjà inscrit.',
+            'telephone.unique' => 'Ce contact WhatsApp est déjà inscrit.',
         ];
     }
 

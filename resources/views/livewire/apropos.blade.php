@@ -5,21 +5,18 @@
         <div class="wrap split">
             <x-collage :big="$page->photoOf('intro_photo')" :small="$page->photoOf('intro_photo_2')" />
             <div>
-                <h2>{{ $enterprise->name ?? 'TOP SANTÉ FUKANG' }}</h2>
+                <h2>{{ $enterprise?->name ?: 'TOP SANTÉ FUKANG' }}</h2>
+                @if ($enterprise?->slogan)<p class="slogan">{{ $enterprise->slogan }}</p>@endif
                 @if ($enterprise?->about)<p class="lead" style="margin-top:14px">{{ $enterprise->about }}</p>@endif
                 <div class="prose split-text">{{ $page->html('intro_html') }}</div>
-                @if ($enterprise?->description)
-                    <details class="more"><summary><span>Lire la présentation complète</span></summary><div class="prose">{!! $enterprise->description !!}</div></details>
-                @endif
             </div>
         </div>
     </section>
-    @if ($enterprise?->mission || $enterprise?->vision)
-        <section class="wrap duo">
-            @if ($enterprise->mission)<div class="reveal"><x-arcs /><x-badge-icon name="target" /><h2>{{ $page->text('mission_title') }}</h2><p>{{ $enterprise->mission }}</p></div>@endif
-            @if ($enterprise->vision)<div class="reveal"><x-arcs /><x-badge-icon name="eye" /><h2>{{ $page->text('vision_title') }}</h2><p>{{ $enterprise->vision }}</p></div>@endif
-        </section>
+    @if ($enterprise?->description)
+        <section class="section section-tint"><div class="wrap narrow"><div class="prose">{{ \App\Support\PageContent::prose($enterprise->description) }}</div></div></section>
+        <div style="height:clamp(56px, 7vw, 100px)"></div>
     @endif
+    <x-mission :enterprise="$enterprise" />
     <x-part :page="$page" name="work" />
     <x-figures />
     <x-part :page="$page" name="values" look="rows" />

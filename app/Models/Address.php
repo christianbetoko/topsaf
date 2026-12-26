@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\WhatsApp;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -18,6 +19,10 @@ class Address extends Model
         'longitude',
         'image',
         'is_active',
+        'contact_name',
+        'phone',
+        'whatsapp',
+        'email',
     ];
     protected $casts = [
         'is_active' => 'boolean',
@@ -29,6 +34,12 @@ class Address extends Model
         $city = preg_replace('/^(terr\w*toire|localit\S*)\s+(de\s+|d[\'’]\s*)?/iu', '', trim((string) $this->city));
 
         return mb_convert_case(mb_strtolower(trim($city)), MB_CASE_TITLE);
+    }
+
+    /** Numéro de cette adresse ; à défaut, le premier numéro écrit dans le texte de l'adresse. */
+    public function whatsappNumber(): ?string
+    {
+        return $this->whatsapp ?: $this->phone ?: WhatsApp::digits(strstr((string) $this->address, '+') ?: null);
     }
 
     public function mapUrl(): string

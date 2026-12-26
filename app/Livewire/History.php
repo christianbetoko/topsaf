@@ -11,7 +11,7 @@ class History extends Component
 {
     public function render()
     {
-        $enterprise = Enterprise::first();
+        $enterprise = Enterprise::current();
         $historyPhotos = HistoryPhoto::orderBy('created_at', 'asc')->where('is_active', true)->get();
         return view('livewire.history', compact('enterprise', 'historyPhotos'));
     }

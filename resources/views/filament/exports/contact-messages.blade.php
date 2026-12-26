@@ -12,7 +12,7 @@
     @forelse ($messages as $message)
         <div class="message">
             <h2>{{ $message->subject }}</h2>
-            <p class="who">{{ $message->name }}, {{ $message->email }}, le {{ $message->created_at?->format('d/m/Y à H:i') }}</p>
+            <p class="who">{{ collect([$message->name, $message->email, $message->whatsapp ? 'WhatsApp ' . $message->whatsapp : null])->filter()->implode(', ') }}, le {{ $message->created_at?->format('d/m/Y à H:i') }}</p>
             <div class="text">{{ $message->message }}</div>
         </div>
     @empty

@@ -54,7 +54,7 @@ Route::middleware(RecordSiteVisit::class)->group(function () {
     Route::get('/produits', Produits::class)->name('produits');
     Route::get('/produit/{slug}', Produit::class)->name('produit');
     Route::get('/formation/{slug}', SingleFormation::class)->name('formation');
-    Route::get('/inscription-formation/{slug}', InscriptionFormation::class)->name('inscription-formation');
+    Route::get('/inscription-formation/{slug?}', InscriptionFormation::class)->name('inscription-formation');
     Route::get('/inscription-conference/{slug}', InscriptionConference::class)->name('inscription-conference');
     Route::get('/galerie-photos', GaleriePhotos::class)->name('photos');
     Route::get('/galerie-photos/{slug}', AlbumPhotos::class)->name('album');

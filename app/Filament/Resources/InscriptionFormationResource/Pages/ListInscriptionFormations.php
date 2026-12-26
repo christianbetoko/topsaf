@@ -14,8 +14,7 @@ class ListInscriptionFormations extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
-            Exports::button('inscriptions-formations'),
+            ...Exports::buttons('inscriptions-formations'),
         ];
     }
 }

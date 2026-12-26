@@ -1,4 +1,4 @@
-@props(['name', 'label', 'type' => 'text', 'icon' => null, 'optional' => false, 'full' => false, 'options' => null, 'count' => null])
+@props(['name', 'label', 'type' => 'text', 'icon' => null, 'optional' => false, 'full' => false, 'options' => null, 'count' => null, 'note' => null])
 @php
     $invalid = $errors->has($name);
     $id = 'f-'.$name;
@@ -16,7 +16,7 @@
     </fieldset>
 @else
     <div @class(['field', 'full' => $full, 'has-icon' => $icon, 'is-area' => $type === 'textarea'])>
-        <label for="{{ $id }}">{{ $label }} @if ($optional)<small>facultatif</small>@endif</label>
+        <label for="{{ $id }}">{{ $label }} @if ($optional)<small>{{ $note ?? 'facultatif' }}</small>@endif</label>
         <div class="control">
             @if ($icon)<x-picto :name="$icon" />@endif
             @if ($type === 'textarea')

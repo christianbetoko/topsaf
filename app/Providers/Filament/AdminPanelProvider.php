@@ -4,6 +4,7 @@ namespace App\Providers\Filament;
 
 use App\Filament\Pages\Dashboard;
 use App\Http\Controllers\Filament\ExportContactMessagesPdfController;
+use App\Http\Controllers\Filament\ExportExcelController;
 use App\Http\Controllers\Filament\ExportPdfController;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -56,6 +57,7 @@ class AdminPanelProvider extends PanelProvider
                 Route::get('/contact-messages/export-pdf', ExportContactMessagesPdfController::class)
                     ->name('contact-messages.export-pdf');
                 Route::get('/exports/rapport', [ExportPdfController::class, 'report'])->name('report');
+                Route::get('/exports/{type}/excel', ExportExcelController::class)->name('export-excel');
                 Route::get('/exports/{type}', ExportPdfController::class)->name('export');
             })
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')

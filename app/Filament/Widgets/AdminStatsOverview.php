@@ -6,7 +6,6 @@ use App\Filament\Resources\ContactMessageResource;
 use App\Filament\Resources\InscriptionConferenceResource;
 use App\Filament\Resources\InscriptionFormationResource;
 use App\Filament\Resources\NewletterSubscriberResource;
-use App\Models\SiteVisit;
 use App\Support\Figures;
 use Filament\Widgets\Concerns\InteractsWithPageFilters;
 use Filament\Widgets\StatsOverviewWidget;
@@ -33,11 +32,11 @@ class AdminStatsOverview extends StatsOverviewWidget
 
         return [
             $this->stat('Pages vues', 'visites', $days),
+            $this->stat('Visiteurs (un par jour)', 'visiteurs', $days),
             $this->stat('Messages reçus', 'messages', $days, ContactMessageResource::getUrl()),
             $this->stat('Inscriptions aux formations', 'formations', $days, InscriptionFormationResource::getUrl()),
             $this->stat('Inscriptions aux conférences', 'conferences', $days, InscriptionConferenceResource::getUrl()),
             $this->stat('Nouveaux abonnés', 'abonnes', $days, NewletterSubscriberResource::getUrl()),
-            Stat::make('Pages vues depuis le début', $this->number((int) SiteVisit::sum('visits')))->description('Robots connus exclus')->icon('heroicon-o-eye'),
         ];
     }
 

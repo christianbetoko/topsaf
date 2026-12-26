@@ -3,6 +3,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\ContactMessageResource\Pages;
 use App\Models\ContactMessage;
+use App\Support\WhatsApp;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -12,6 +13,10 @@ use Filament\Tables\Table;
 class ContactMessageResource extends Resource
 {
     protected static ?string $model = ContactMessage::class;
+
+    protected static ?string $modelLabel = 'message';
+
+    protected static ?string $pluralModelLabel = 'Messages de contact';
 
     protected static ?string $navigationIcon = 'heroicon-o-envelope';
     protected static ?string $navigationGroup = 'Contacts & adresses';
@@ -36,6 +41,10 @@ class ContactMessageResource extends Resource
                             ->email()
                             ->disabled(),
 
+                        Forms\Components\TextInput::make('whatsapp')
+                            ->label('Contact WhatsApp')
+                            ->disabled(),
+
                         Forms\Components\TextInput::make('subject')
                             ->label('Sujet')
                             ->columnSpanFull()
@@ -44,6 +53,7 @@ class ContactMessageResource extends Resource
                         Forms\Components\Textarea::make('message')
                             ->label('Message')
                             ->rows(8)
+                            ->autosize()
                             ->columnSpanFull()
                             ->disabled(),
                             
@@ -68,6 +78,8 @@ class ContactMessageResource extends Resource
                     ->copyable() // Permet de copier l'email pour répondre rapidement
                     ->searchable(),
 
+                Tables\Columns\TextColumn::make('whatsapp')->label('Contact WhatsApp')->placeholder('Non indiqué')->searchable()->copyable(),
+
                 Tables\Columns\TextColumn::make('subject')
                     ->label('Sujet')
                     ->limit(50)
@@ -84,6 +96,9 @@ class ContactMessageResource extends Resource
                 //
             ])
             ->actions([
+                Tables\Actions\Action::make('whatsapp')->label('Répondre sur WhatsApp')->icon('heroicon-o-chat-bubble-left-ellipsis')->color('success')
+                    ->visible(fn (ContactMessage $record) => WhatsApp::digits($record->whatsapp) !== null)
+                    ->url(fn (ContactMessage $record) => WhatsApp::url($record->whatsapp, 'Bonjour '.$record->name.', '), true),
                 Tables\Actions\ViewAction::make(), // On n'affiche que l'action "Voir"
                 Tables\Actions\DeleteAction::make(),
             ])

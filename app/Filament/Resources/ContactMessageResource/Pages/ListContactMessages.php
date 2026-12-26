@@ -14,8 +14,7 @@ class ListContactMessages extends ListRecords
     protected function getHeaderActions(): array
     {
         return [
-            Actions\CreateAction::make(),
-            Exports::button('messages'),
+            ...Exports::buttons('messages'),
         ];
     }
 }

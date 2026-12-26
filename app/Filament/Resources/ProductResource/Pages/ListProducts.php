@@ -15,7 +15,7 @@ class ListProducts extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
-            Exports::button('produits'),
+            ...Exports::buttons('produits'),
         ];
     }
 }

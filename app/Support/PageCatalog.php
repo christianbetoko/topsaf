@@ -147,7 +147,7 @@ class PageCatalog
                 'title' => 'Nos adresses', 'lead' => '{adresses} lieux d’accueil en République démocratique du Congo.', 'icon' => 'pin', 'image' => 'groupe',
                 'explore' => ['formations', 'produits', 'contact'],
                 'fields' => [
-                    'Repères sous le bandeau' => ['points' => ['cards', 'Repères', [self::item('search', 'Cherchez', 'Votre ville, votre commune ou votre avenue'), self::item('pin', 'Repérez', 'Un lien ouvre l’itinéraire'), self::item('phone', 'Appelez avant de venir', 'Une équipe vous répond', '/contact')]]],
+                    'Repères sous le bandeau' => ['points' => ['cards', 'Repères', [self::item('search', 'Cherchez', 'Votre ville, votre commune ou votre avenue'), self::item('pin', 'Repérez', 'Un lien ouvre l’itinéraire'), self::item('phone', 'Écrivez avant de venir', 'Une équipe vous répond', '/contact')]]],
                     'Sur place' => [
                         'visit_title' => ['text', 'Titre', 'Que trouverez-vous sur place ?'],
                         'visit_text' => ['area', 'Texte', 'Nos équipes vous reçoivent et vous orientent.'],
@@ -266,7 +266,7 @@ class PageCatalog
                 'title' => 'Contact', 'lead' => 'Appelez, écrivez sur WhatsApp ou envoyez un message.', 'icon' => 'chat', 'image' => 'groupe',
                 'explore' => ['nos-adresses', 'faq', 'formations'],
                 'fields' => [
-                    'Repères sous le bandeau' => ['points' => ['cards', 'Repères', [self::item('phone', 'Par téléphone', 'Les numéros sont plus bas', '#equipes'), self::item('mail', 'Par écrit', 'Réponse par e-mail', '#message'), self::item('pin', 'Sur place', '{adresses} adresses dans le pays', '/nos-adresses')]]],
+                    'Repères sous le bandeau' => ['points' => ['cards', 'Repères', [self::item('phone', 'Sur WhatsApp', 'Le numéro est plus bas', '#equipes'), self::item('mail', 'Par écrit', 'Réponse par e-mail ou WhatsApp', '#message'), self::item('pin', 'Sur place', '{adresses} adresses dans le pays', '/nos-adresses')]]],
                     'Le formulaire' => ['form_title' => ['text', 'Titre', 'Envoyer un message'], 'form_text' => ['text', 'Texte', 'Nous vous répondrons par e-mail.'], 'teams_title' => ['text', 'Titre des numéros', 'Nos équipes']],
                     'Avant d’écrire' => [
                         'prepare_title' => ['text', 'Titre', 'Pour une réponse plus rapide'],
@@ -317,7 +317,7 @@ class PageCatalog
             ['title' => 'Comment se déroule une conférence Business & Santé ?', 'html' => '<p>Des intervenants parlent de santé et d’entrepreneuriat, les participants échangent, puis des prix sont remis aux lauréats. Le lieu et la date figurent sur la page de chaque <a href="/conferences">conférence</a>.</p>'],
             ['title' => 'Quels sujets sont abordés ?', 'html' => '<p>La santé physique, la santé financière, les bases de l’entrepreneuriat, le développement personnel et l’organisation autour de ses objectifs.</p>'],
             ['title' => 'Comment s’inscrire ?', 'html' => '<p>Ouvrez la page de la <a href="/formations">formation</a> ou de la <a href="/conferences">conférence</a>, puis choisissez « S’inscrire ». Le formulaire prend quelques minutes.</p>'],
-            ['title' => 'Que se passe-t-il après l’inscription ?', 'html' => '<p>Vous recevez un e-mail de confirmation. Notre équipe vous contacte ensuite pour la suite. Si rien n’arrive, regardez dans vos courriers indésirables ou écrivez-nous.</p>'],
+            ['title' => 'Que se passe-t-il après l’inscription ?', 'html' => '<p>Notre équipe vous contacte sur WhatsApp pour la suite. Si vous avez indiqué un e-mail, vous recevez aussi une confirmation : regardez dans vos courriers indésirables si elle n’arrive pas.</p>'],
             ['title' => 'Pourquoi mon adresse ou mon numéro est-il refusé ?', 'html' => '<p>Une même adresse e-mail et un même numéro ne peuvent servir qu’une fois. Si vous êtes déjà inscrit, <a href="/contact">écrivez-nous</a> pour modifier votre inscription.</p>'],
         ]],
         ['icon' => 'bottle', 'title' => 'Produits', 'items' => [
@@ -349,7 +349,7 @@ class PageCatalog
 
     private const PRIVACY = [
         ['title' => 'Qui utilise vos données', 'html' => '<p>TOP SANTÉ FUKANG (TOPSAF), à Kinshasa, est responsable des données recueillies sur ce site. Nous appliquons les règles de la République démocratique du Congo, dont le Code du numérique.</p>'],
-        ['title' => 'Les données recueillies', 'html' => '<ul><li><strong>Contact :</strong> nom, adresse e-mail, objet et message.</li><li><strong>Inscription à une formation ou à une conférence :</strong> prénom, nom, postnom, sexe, adresse, téléphone et e-mail, ainsi que la date de naissance ou le code du parrain si vous les indiquez.</li><li><strong>Newsletter :</strong> adresse e-mail.</li><li><strong>Fréquentation :</strong> nombre de pages vues par jour, sans nom ni adresse.</li></ul><p>N’écrivez pas d’informations médicales sensibles dans les formulaires.</p>'],
+        ['title' => 'Les données recueillies', 'html' => '<ul><li><strong>Contact :</strong> nom, contact WhatsApp ou adresse e-mail, objet et message.</li><li><strong>Inscription à une formation ou à une conférence :</strong> prénom, nom, postnom, sexe, adresse et contact WhatsApp, ainsi que l’e-mail, la date de naissance et les informations sur votre parrain (nom, code, contact WhatsApp) si vous les indiquez.</li><li><strong>Newsletter :</strong> adresse e-mail.</li><li><strong>Fréquentation :</strong> nombre de pages vues et de visiteurs par jour. Pour ne pas compter deux fois une personne, une empreinte anonyme de la connexion est gardée un jour, puis effacée.</li></ul><p>N’écrivez pas d’informations médicales sensibles dans les formulaires.</p>'],
         ['title' => 'Pourquoi nous les utilisons', 'html' => '<p>Pour vous répondre, gérer votre inscription, vous envoyer les nouvelles demandées et protéger le site contre les abus. Nous ne vendons pas vos données.</p>'],
         ['title' => 'Qui y a accès', 'html' => '<p>Les membres de notre équipe chargés de votre demande, et le webmaster pour l’entretien du site. Le site et ses e-mails sont hébergés par Hostinger.</p>'],
         ['title' => 'Durée de conservation', 'html' => '<p>Nous gardons vos données le temps de traiter votre demande et d’assurer le suivi des activités. Votre adresse de newsletter est supprimée dès votre désinscription. Vous pouvez demander une suppression à tout moment.</p>'],

@@ -8,12 +8,12 @@
             <div>
                 <h2>{{ $page->text('story_title') }}</h2>
                 <div class="prose split-text">{{ $page->html('story_html') }}</div>
-                @if ($enterprise?->historique)
-                    <details class="more"><summary><span>Lire toute l’histoire</span></summary><div class="prose">{!! $enterprise->historique !!}</div></details>
-                @endif
             </div>
         </div>
     </section>
+    @if ($enterprise?->historique)
+        <section class="section"><div class="wrap narrow"><div class="prose">{{ \App\Support\PageContent::prose($enterprise->historique) }}</div></div></section>
+    @endif
     <x-part :page="$page" name="drivers" look="panel" />
     @if ($historyPhotos->isNotEmpty())
         <section class="section">

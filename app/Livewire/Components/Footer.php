@@ -46,8 +46,8 @@ class Footer extends Component
     {
         return view('livewire.components.footer', [
             'socials' => Social::where('is_active', true)->get(),
-            'contactInfo' => ContactInfo::first(),
-            'enterprise' => Enterprise::first(),
+            'contactInfo' => ContactInfo::general(),
+            'enterprise' => Enterprise::current(),
             'canSubscribe' => $this->canSubscribe(),
         ]);
     }

@@ -11,6 +11,7 @@ class ContactMessage extends Model
     protected $fillable = [
         'name',
         'email',
+        'whatsapp',
         'subject',
         'message',
     ];

@@ -15,7 +15,7 @@ class ListAddresses extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
-            Exports::button('adresses'),
+            ...Exports::buttons('adresses'),
         ];
     }
 }
