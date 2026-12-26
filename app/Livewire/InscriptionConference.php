@@ -2,79 +2,84 @@
 
 namespace App\Livewire;
 
-namespace App\Livewire;
+use App\Livewire\Concerns\WithAlerts;
+use App\Models\Conference;
+use App\Support\Emails;
+use Carbon\Carbon;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Title;
 use Livewire\Component;
-use Carbon\Carbon;
-use App\Models\Conference;
- use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
-#[Title('Inscription - Conférence - TOP SANTÉ FUKANG')]
 
+#[Title('Inscription - Conférence - TOP SANTÉ FUKANG')]
 class InscriptionConference extends Component
 {
+    use WithAlerts;
+
+    #[Locked]
     public $slug;
 
+    public $prenom;
 
+    public $nom;
 
-    public function mount( $slug){
-       
+    public $postnom;
+
+    public $sexe;
+
+    public $email;
+
+    public $telephone;
+
+    public $adresse;
+
+    public $code_parrain;
+
+    protected $rules = [
+        'prenom' => 'required|string|max:255',
+        'nom' => 'required|string|max:255',
+        'postnom' => 'nullable|string|max:255',
+        'sexe' => 'required|in:Masculin,Féminin',
+        'code_parrain' => 'nullable|string|max:255',
+        'email' => 'required|email|max:191|unique:inscription_conferences,email',
+        'telephone' => 'required|string|max:20|unique:inscription_conferences,telephone',
+        'adresse' => 'required|string|max:255',
+    ];
+
+    public function mount($slug): void
+    {
         $this->slug = $slug;
     }
 
-    public $prenom;
-    public $nom;
-    public $postnom;
-    public $sexe;
-    public $email;
-    public $telephone;
-    public $adresse;
-    public $code_parrain;
+    public function submitForm(): void
+    {
+        $data = $this->validate();
+        if ($this->tooMany('inscription', $data['email'])) {
+            return;
+        }
 
-    protected $rules=[
-    'nom'=>'required|string|max:255',
-    'prenom'=>'required|string|max:255',
-    'postnom'=>'nullable|string|max:255',
-    'sexe'=>'required|in:Masculin,Féminin',
-    
-    'email'=>'required|email|unique:inscription_formations,email',
-    'telephone'=>'required|string|max:20|unique:inscription_formations,telephone',
-    'adresse'=>'required|string|max:255',
-    'code_parrain'=>'nullable|string|max:255',
-];
-public function submitForm(){
-    $this->validate();
-    $conference=Conference::where('slug',$this->slug)->firstOrFail();
-    $conference->inscriptions()->create([
-        'prenom'=>$this->prenom,
-        'nom'=>$this->nom,
-        'postnom'=>$this->postnom,
-        'sexe'=>$this->sexe,
-        'email'=>$this->email,
-        'telephone'=>$this->telephone,
-        'adresse'=>$this->adresse,
-        'code_parrain'=>$this->code_parrain,
-    ]);
-    $this->reset(['prenom','nom','postnom','sexe','email','telephone','adresse','code_parrain']);
-    LivewireAlert::title('Informations envoyés avec succès')
-        ->success()
-        ->withOptions([
-            'background' => '#E8F5E9', // Couleur de fond vert très clair (exemple)
-            'confirmButtonColor' => '#6F00FF', // Couleur du bouton de confirmation (vert, exemple)
-            'color' => '#2600FF',
-             'customClass' => [
-                'popup' => 'custom-success-popup', // Classe pour le conteneur principal de l'alerte
-                'icon' => 'custom-success-icon',   // Classe pour l'icône de succès elle-même
-            ],
-             // Couleur du texte du titre et du message (vert foncé, exemple)
-        ])
+        if (! $this->isBot()) {
+            $conference = $this->conference();
+            // La colonne postnom n'accepte pas de valeur nulle
+            $person = $conference->inscriptions()->create([...$data, 'postnom' => $data['postnom'] ?? '', 'code_parrain' => $data['code_parrain'] ?: null]);
+            Emails::registration($person, $conference->title, [
+                'Conférence' => $conference->title,
+                'Date' => $conference->_date ? Carbon::parse($conference->_date)->format('d/m/Y') : null,
+                'Lieu' => $conference->location,
+            ], route('conference', $conference->slug));
+        }
 
-        ->show();
-}
+        $this->reset(array_keys($data));
+        $this->alertSuccess('Inscription enregistrée', 'Notre équipe vous contactera pour la suite. Un e-mail de confirmation vous est adressé.');
+    }
+
+    private function conference(): Conference
+    {
+        return Conference::where('slug', $this->slug)->firstOrFail();
+    }
 
     public function render()
     {
-        Carbon::setLocale('fr');
-          $conference=Conference::where('slug',$this->slug)->firstOrFail();
-        return view('livewire.inscription-conference', compact('conference'));
+
+        return view('livewire.inscription-conference', ['conference' => $this->conference()]);
     }
 }

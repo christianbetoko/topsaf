@@ -11,11 +11,14 @@ use Filament\Forms\Form;
 class Formations extends Component
 {
      use WithPagination; // 2. Utiliser le trait
-      protected $paginationTheme = 'bootstrap';
+    public function paginationView(): string
+    {
+        return 'partials.pagination';
+    }
+
     public function render()
     {
          $paginate=6;
-         Carbon::setLocale('fr');
          $formations=Formation::orderBy('title','ASC')->where('is_active',true)->paginate($paginate);
         return view('livewire.formations',compact('formations'));
     }

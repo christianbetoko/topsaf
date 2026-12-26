@@ -2,11 +2,10 @@
 
 namespace App\Livewire;
 
-use Livewire\Attributes\Title;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Carbon\Carbon;
 use App\Models\Conference;
-#[Title('Conférence - TOP SANTÉ FUKANG')]
 class SingleConference extends Component
 {
      public $slug;
@@ -19,8 +18,14 @@ class SingleConference extends Component
     }
     public function render()
     {
-        Carbon::setLocale('fr');
             $conference=Conference::where('slug',$this->slug)->firstOrFail();
-        return view('livewire.single-conference', compact('conference'));
+        $image = $conference->image;
+
+        return view('livewire.single-conference', compact('conference'))
+            ->title(trim($conference->title).' - TOP SANTÉ FUKANG')
+            ->layoutData(array_filter([
+                'description' => Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', (string) $conference->description))))), 155),
+                'image' => $image ? asset('storage/'.$image) : null,
+            ]));
     }
 }

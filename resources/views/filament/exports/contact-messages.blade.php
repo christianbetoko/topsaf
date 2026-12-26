@@ -1,118 +1,21 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <title>Messages de contact - TOP SANTÉ FUKANG</title>
+@extends('filament.exports.layout')
+@section('css')
     <style>
-        @page {
-            margin: 32px 38px 42px;
-        }
-
-        body {
-            color: #23383e;
-            font-family: DejaVu Sans, sans-serif;
-            font-size: 11px;
-            line-height: 1.55;
-        }
-
-        .header {
-            border-bottom: 3px solid #087c78;
-            margin-bottom: 22px;
-            padding-bottom: 14px;
-        }
-
-        .brand {
-            color: #087c78;
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 1px;
-        }
-
-        .title {
-            color: #173b46;
-            font-size: 22px;
-            font-weight: bold;
-            margin: 12px 0 3px;
-        }
-
-        .meta {
-            color: #64777c;
-            font-size: 10px;
-        }
-
-        .message {
-            border: 1px solid #dce7e4;
-            border-left: 4px solid #087c78;
-            margin-bottom: 14px;
-            padding: 12px 14px;
-        }
-
-        .message-subject {
-            color: #173b46;
-            font-size: 13px;
-            font-weight: bold;
-            margin-bottom: 7px;
-        }
-
-        .message-details {
-            color: #52676d;
-            font-size: 10px;
-            margin-bottom: 10px;
-        }
-
-        .message-details span {
-            margin-right: 12px;
-        }
-
-        .message-body {
-            border-top: 1px solid #edf2f0;
-            padding-top: 9px;
-            white-space: pre-wrap;
-            overflow-wrap: break-word;
-        }
-
-        .empty {
-            background: #f3f8f6;
-            color: #52676d;
-            padding: 18px;
-            text-align: center;
-        }
-
-        .footer {
-            border-top: 1px solid #dce7e4;
-            bottom: -24px;
-            color: #64777c;
-            font-size: 9px;
-            left: 0;
-            padding-top: 7px;
-            position: fixed;
-            right: 0;
-        }
+        .message { margin-bottom: 14px; padding: 12px 14px; border: 1px solid #d7e2f0; border-radius: 8px; }
+        .message h2 { margin: 0 0 4px; }
+        .message .who { margin: 0 0 9px; color: #56647e; font-size: 9px; }
+        .message .text { white-space: pre-wrap; overflow-wrap: break-word; }
     </style>
-</head>
-<body>
-    <header class="header">
-        <div class="brand">TOP SANTÉ FUKANG</div>
-        <div class="title">Messages de contact</div>
-        <div class="meta">
-            {{ $messages->count() }} message(s) · Exporté le {{ $generatedAt->format('d/m/Y à H:i') }}
-        </div>
-    </header>
-
+@endsection
+@section('summary'){{ $messages->count() }} {{ $messages->count() > 1 ? 'messages' : 'message' }}{{ $period ? ', '.$period : '' }}.@endsection
+@section('body')
     @forelse ($messages as $message)
-        <article class="message">
-            <div class="message-subject">{{ $message->subject }}</div>
-            <div class="message-details">
-                <span><strong>De :</strong> {{ $message->name }}</span>
-                <span><strong>Email :</strong> {{ $message->email }}</span>
-                <span><strong>Reçu le :</strong> {{ $message->created_at->format('d/m/Y à H:i') }}</span>
-            </div>
-            <div class="message-body">{{ $message->message }}</div>
-        </article>
+        <div class="message">
+            <h2>{{ $message->subject }}</h2>
+            <p class="who">{{ $message->name }}, {{ $message->email }}, le {{ $message->created_at?->format('d/m/Y à H:i') }}</p>
+            <div class="text">{{ $message->message }}</div>
+        </div>
     @empty
-        <div class="empty">Aucun message de contact à exporter.</div>
+        <p class="empty">Aucun message de contact à exporter.</p>
     @endforelse
-
-    <footer class="footer">Document confidentiel · TOP SANTÉ FUKANG</footer>
-</body>
-</html>
+@endsection

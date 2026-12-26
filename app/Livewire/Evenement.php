@@ -2,12 +2,11 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Str;
 use Livewire\Component;
-use Livewire\Attributes\Title;
 use Carbon\Carbon;
 use App\Models\Event;
 
-#[Title('Événement - TOP SANTÉ FUKANG')]
 class Evenement extends Component
 {
     public $slug;
@@ -20,8 +19,14 @@ class Evenement extends Component
     }
     public function render()
     {
-           Carbon::setLocale('fr');
             $event=Event::where('slug',$this->slug)->firstOrFail();
-        return view('livewire.evenement', compact('event'));
+        $image = $event->images[0] ?? null;
+
+        return view('livewire.evenement', compact('event'))
+            ->title(trim($event->title).' - TOP SANTÉ FUKANG')
+            ->layoutData(array_filter([
+                'description' => Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', (string) $event->description))))), 155),
+                'image' => $image ? asset('storage/'.$image) : null,
+            ]));
     }
 }

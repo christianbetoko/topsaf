@@ -10,11 +10,14 @@ use Livewire\WithPagination;
 class Temoignages extends Component
 {
     use WithPagination;
-    protected $paginationTheme = 'bootstrap';
+    public function paginationView(): string
+    {
+        return 'partials.pagination';
+    }
+
     public function render()
     {
          $paginate=6;
-         Carbon::setLocale('fr');
          $temoignages = Temoignage::where('is_active', true)->paginate($paginate);
         return view('livewire.temoignages', compact('temoignages'));
     }

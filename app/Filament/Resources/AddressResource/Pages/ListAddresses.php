@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\AddressResource\Pages;
 
 use App\Filament\Resources\AddressResource;
+use App\Support\Exports;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
@@ -14,6 +15,7 @@ class ListAddresses extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
+            Exports::button('adresses'),
         ];
     }
 }

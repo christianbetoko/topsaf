@@ -28,4 +28,12 @@ class Product extends Model
     {
        return $this->belongsTo(CategoryProduct::class, 'category_product_id');
     }
+
+    /** « 21 USD », « 21,50 USD » */
+    public function priceLabel(): string
+    {
+        $price = (float) $this->price;
+
+        return trim(number_format($price, floor($price) === $price ? 0 : 2, ',', "\u{202f}").' '.$this->devise);
+    }
 }

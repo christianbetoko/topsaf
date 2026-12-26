@@ -11,7 +11,6 @@ class History extends Component
 {
     public function render()
     {
-         Carbon::setLocale('fr');
         $enterprise = Enterprise::first();
         $historyPhotos = HistoryPhoto::orderBy('created_at', 'asc')->where('is_active', true)->get();
         return view('livewire.history', compact('enterprise', 'historyPhotos'));

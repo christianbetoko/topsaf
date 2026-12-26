@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\InscriptionFormationResource\Pages;
 
 use App\Filament\Resources\InscriptionFormationResource;
+use App\Support\Exports;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
@@ -14,6 +15,7 @@ class ListInscriptionFormations extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
+            Exports::button('inscriptions-formations'),
         ];
     }
 }

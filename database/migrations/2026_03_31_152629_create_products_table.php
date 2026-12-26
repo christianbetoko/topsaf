@@ -11,6 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
+        // La table peut déjà venir d'une copie de la base
+        if (Schema::hasTable('products')) {
+            return;
+        }
+
         Schema::create('products', function (Blueprint $table) {
             $table->id();
             $table->string('name');

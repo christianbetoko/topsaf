@@ -1,11 +1,10 @@
 <?php
 
 namespace App\Livewire;
-use Livewire\Attributes\Title;
+use Illuminate\Support\Str;
 use Livewire\Component;
 use Carbon\Carbon;
 use App\Models\Formation;
-#[Title('Formation - TOP SANTÉ FUKANG')]
 class SingleFormation extends Component
 {
      
@@ -19,8 +18,14 @@ class SingleFormation extends Component
     }
     public function render()
     {
-           Carbon::setLocale('fr');
             $formation=Formation::where('slug',$this->slug)->firstOrFail();
-        return view('livewire.formation', compact('formation'));
+        $image = $formation->image;
+
+        return view('livewire.formation', compact('formation'))
+            ->title(trim($formation->title).' - TOP SANTÉ FUKANG')
+            ->layoutData(array_filter([
+                'description' => Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', (string) $formation->description))))), 155),
+                'image' => $image ? asset('storage/'.$image) : null,
+            ]));
     }
 }

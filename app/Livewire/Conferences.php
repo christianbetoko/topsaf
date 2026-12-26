@@ -12,11 +12,14 @@ use Livewire\Attributes\Title;
 class Conferences extends Component
 {
      use WithPagination; // 2. Utiliser le trait
-      protected $paginationTheme = 'bootstrap';
+    public function paginationView(): string
+    {
+        return 'partials.pagination';
+    }
+
     public function render()
     {
          $paginate=6;
-            Carbon::setLocale('fr');
            $conferences = Conference::where('is_active', true)
             ->where('_date', '>=', now()->toDateString()) // Filtre : Date aujourd'hui ou dans le futur
             ->orderBy('_date', 'ASC') // ASC pour voir la conférence la plus proche en premier

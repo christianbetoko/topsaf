@@ -1,30 +1,33 @@
 <?php
 
 namespace App\Livewire;
-use Carbon\Carbon;
-use Livewire\Component;
-use Livewire\Attributes\Title;
+
+use App\Models\Address;
+use App\Models\Conference;
 use App\Models\Product;
 use App\Models\Slide;
-use App\Models\Enterprise;
 use App\Models\Stat;
-#[Title('Accueil - TOP SANTÉ FUKANG')]
+use App\Support\Gallery;
+use Carbon\Carbon;
+use Livewire\Attributes\Title;
+use Livewire\Component;
+
+#[Title('TOP SANTÉ FUKANG : santé, formation et entrepreneuriat en RDC')]
 class Home extends Component
 {
     public function render()
     {
-        Carbon::setLocale('fr');
-         $slides = Slide::where('is_active', true)->get();
-         $products = Product::where('is_active', true)
-             ->with('category')
-             ->latest()
-             ->take(4)
-             ->get();
-         $stats = Stat::where('is_active', true)->get();
-         $enterprise = Enterprise::first();
+        $addresses = Address::where('is_active', true)->get();
 
-         
-         return view('livewire.home', compact('slides', 'products', 'enterprise', 'stats'));
-      
+        return view('livewire.home', [
+            // Une même image publiée plusieurs fois n'est montrée qu'une fois
+            'slides' => Slide::where('is_active', true)->orderByDesc('id')->get()->unique('image')->take(5)->values(),
+            'products' => Product::where('is_active', true)->with('category')->latest()->take(8)->get(),
+            'stats' => Stat::where('is_active', true)->orderByDesc('value')->take(5)->get(),
+            'nextConference' => Conference::where('is_active', true)->where('_date', '>=', today())->orderBy('_date')->first(),
+            'photos' => Gallery::photos()->take(4),
+            'addressCount' => $addresses->count(),
+            'cities' => $addresses->map->cityName()->filter()->countBy()->sortDesc()->keys(),
+        ]);
     }
 }

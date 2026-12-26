@@ -1,63 +1,52 @@
 <?php
+
 namespace App\Livewire;
 
-use Carbon\Carbon;
-use App\Models\Enterprise;
+use App\Livewire\Concerns\WithAlerts;
 use App\Models\ContactInfo;
 use App\Models\ContactMessage;
-use App\Mail\ContactMessageMail;
-use Illuminate\Support\Facades\Mail;
-use Jantinnerezo\LivewireAlert\Facades\LivewireAlert;
-use Livewire\Component;
+use App\Support\Emails;
 use Livewire\Attributes\Title;
+use Livewire\Component;
 
 #[Title('Contact - TOP SANTÉ FUKANG')]
 class Contact extends Component
 {
-    public $name, $email, $subject, $message;
+    use WithAlerts;
 
-    public function submitForm()
+    public $name;
+
+    public $email;
+
+    public $subject;
+
+    public $message;
+
+    protected $rules = [
+        'name' => 'required|string|max:255',
+        'email' => 'required|email|max:255',
+        'subject' => 'required|string|max:255',
+        'message' => 'required|string|max:5000',
+    ];
+
+    public function submitForm(): void
     {
-        $this->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255',
-            'subject' => 'required|string|max:255',
-            'message' => 'required|string',
-        ]);
-
-        // 1. Enregistrement en base de données
-        $contact = ContactMessage::create([
-            'name' => $this->name,
-            'email' => $this->email,
-            'subject' => $this->subject,
-            'message' => $this->message,
-        ]);
-
-        // 2. Envoi du mail à l'administrateur
-        // Remplacez par votre adresse mail de réception
-        try {
-            Mail::to('contact@topsante-fukang.com')->send(new ContactMessageMail($contact));
-        } catch (\Exception $e) {
-            // Optionnel : logger l'erreur si le serveur mail échoue
+        $data = $this->validate();
+        if ($this->tooMany('contact', $data['email'])) {
+            return;
         }
 
+        if (! $this->isBot()) {
+            Emails::contact(ContactMessage::create($data));
+        }
         $this->reset(['name', 'email', 'subject', 'message']);
-
-        LivewireAlert::title('Message envoyé avec succès')
-            ->success()
-            ->withOptions([
-                'background' => '#E8F5E9',
-                'confirmButtonColor' => '#6F00FF',
-                'color' => '#2600FF',
-            ])
-            ->show();
+        $this->alertSuccess('Message envoyé', 'Merci. Notre équipe vous répondra par e-mail.');
     }
 
     public function render()
     {
-        Carbon::setLocale('fr');
-        $enterprise = Enterprise::first();
-        $contactInfos = ContactInfo::all();
-        return view('livewire.contact', compact('enterprise', 'contactInfos'));
+        return view('livewire.contact', [
+            'contactInfos' => ContactInfo::all()->filter(fn ($info) => filled($info->address) || filled($info->phone)),
+        ]);
     }
 }

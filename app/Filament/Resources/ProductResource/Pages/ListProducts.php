@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\ProductResource\Pages;
 
 use App\Filament\Resources\ProductResource;
+use App\Support\Exports;
 use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
@@ -14,6 +15,7 @@ class ListProducts extends ListRecords
     {
         return [
             Actions\CreateAction::make(),
+            Exports::button('produits'),
         ];
     }
 }

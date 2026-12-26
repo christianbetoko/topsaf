@@ -2,12 +2,11 @@
 
 namespace App\Livewire;
 
+use Illuminate\Support\Str;
 use Livewire\Component;
-use Livewire\Attributes\Title;
 use Carbon\Carbon;
 use App\Models\Product;
 
-#[Title('Produit - TOP SANTÉ FUKANG')]
 class Produit extends Component
 {
      public $slug;
@@ -20,8 +19,14 @@ class Produit extends Component
     }
     public function render()
     {
-        Carbon::setLocale('fr');
             $produit=Product::where('slug',$this->slug)->firstOrFail();
-        return view('livewire.produit', compact('produit'));
+        $image = $produit->images[0] ?? null;
+
+        return view('livewire.produit', compact('produit'))
+            ->title(trim($produit->name).' - TOP SANTÉ FUKANG')
+            ->layoutData(array_filter([
+                'description' => Str::limit(trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace('<', ' <', (string) $produit->description))))), 155),
+                'image' => $image ? asset('storage/'.$image) : null,
+            ]));
     }
 }
