@@ -1,9 +1,10 @@
+@php($page = \App\Support\Pages::get('contact'))
 <div>
-    <x-page-head title="Contact" lead="Appelez, écrivez sur WhatsApp ou envoyez un message." icon="chat" />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap form-split">
-            <div class="panel">
-                <div class="panel-head"><x-badge-icon name="mail" /><div><h2>Envoyer un message</h2><p>Nous vous répondrons par e-mail.</p></div></div>
+            <div class="panel" id="message">
+                <div class="panel-head"><x-badge-icon name="mail" /><div><h2>{{ $page->text('form_title') }}</h2><p>{{ $page->text('form_text') }}</p></div></div>
                 <form class="form" wire:submit="submitForm" novalidate>
                     <x-trap />
                     <div class="full field">
@@ -22,7 +23,7 @@
                 </form>
             </div>
             <div>
-                <h2 style="margin-bottom:30px">Nos équipes</h2>
+                <h2 id="equipes" style="margin-bottom:30px">{{ $page->text('teams_title') }}</h2>
                 <ul class="contact-list">
                     @forelse ($contactInfos as $info)
                         @php($digits = preg_replace('/\D/', '', (string) $info->phone))
@@ -43,4 +44,6 @@
             </div>
         </div>
     </section>
+    <x-part :page="$page" name="prepare" tint />
+    <x-ending :page="$page" />
 </div>

@@ -1,18 +1,18 @@
-@props(['title', 'lead', 'updated', 'sections', 'brief' => []])
-{{-- Pages légales : $sections = [identifiant => [titre, contenu HTML]] --}}
+@props(['page'])
+{{-- Pages légales : articles modifiables dans l'administration --}}
+@php($chapters = $page->list('chapters'))
 <div>
-    <x-page-head icon="shield" :title="$title" :lead="$lead" />
+    <x-page-head :page="$page" />
     <section class="section">
-        <ul class="wrap brief">@foreach ($brief as $icon => $text)<li class="reveal"><x-badge-icon :name="$icon" />{{ $text }}</li>@endforeach</ul>
         <div class="wrap legal">
-            <nav class="legal-nav" aria-label="Sommaire">@foreach ($sections as $id => [$heading])<a href="#{{ $id }}">{{ $heading }}</a>@endforeach</nav>
-            <div class="prose">
-                @foreach ($sections as $id => [$heading, $html])
-                    <h2 id="{{ $id }}">{{ $heading }}</h2>
-                    <div class="prose">{!! $html !!}</div>
+            <nav class="legal-nav" aria-label="Sommaire">@foreach ($chapters as $chapter)<a href="#article-{{ $loop->iteration }}">{{ $chapter['title'] ?? '' }}</a>@endforeach</nav>
+            <div class="legal-text">
+                @foreach ($chapters as $chapter)
+                    <article class="chapter"><h2 id="article-{{ $loop->iteration }}">{{ $chapter['title'] ?? '' }}</h2><div class="prose">{{ \App\Support\PageContent::rich($chapter['html'] ?? '') }}</div></article>
                 @endforeach
-                <p style="margin-top:3em">Dernière mise à jour : {{ $updated }}.</p>
+                @if ($page->text('updated'))<p>Dernière mise à jour : {{ $page->text('updated') }}.</p>@endif
             </div>
         </div>
     </section>
+    <x-blocks :page="$page" place="after" />
 </div>

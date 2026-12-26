@@ -1,5 +1,6 @@
+@php($page = \App\Support\Pages::get('inscription'))
 <div>
-    <x-page-head icon="mail" title="Désinscription" lead="Newsletter de Top Santé Fukang." />
+    <x-page-head :page="$page" title="Désinscription" lead="Newsletter de Top Santé Fukang." />
     <section class="section">
         <div class="wrap narrow">
             @if ($done)

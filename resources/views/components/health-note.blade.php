@@ -1,1 +1,2 @@
-<p {{ $attributes->class('note') }}><x-picto name="shield" /><span>Ces produits ne remplacent ni un avis médical ni un traitement prescrit. En cas de maladie, de grossesse ou de traitement en cours, demandez conseil à un médecin.</span></p>
+@php($note = \App\Support\Pages::get('produits')->text('health_note'))
+@if ($note)<p {{ $attributes->class('note') }}><x-picto name="shield" /><span>{{ $note }}</span></p>@endif

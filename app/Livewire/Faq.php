@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use App\Models\Address;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -11,6 +10,6 @@ class Faq extends Component
 {
     public function render()
     {
-        return view('livewire.faq', ['addressCount' => Address::where('is_active', true)->count()]);
+        return view('livewire.faq');
     }
 }

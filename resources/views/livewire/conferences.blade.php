@@ -1,7 +1,9 @@
+@php($page = \App\Support\Pages::get('conferences'))
 <div>
-    <x-page-head icon="mic" title="Conférences et BBS" lead="Les prochaines dates du Big Business Show." />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
+            @if ($page->text('list_title'))<div class="section-head"><h2>{{ $page->text('list_title') }}</h2>@if ($page->text('list_text'))<p class="lead">{{ $page->text('list_text') }}</p>@endif</div>@endif
             @if ($conferences->count())
                 <div class="grid">
                     @foreach ($conferences as $conference)
@@ -18,5 +20,8 @@
             @endif
         </div>
     </section>
-    <x-call />
+    <x-split :page="$page" name="about" flip tint />
+    <x-part :page="$page" name="day" look="panel" />
+    <x-album-row :title="$page->text('albums_title')" />
+    <x-ending :page="$page" />
 </div>

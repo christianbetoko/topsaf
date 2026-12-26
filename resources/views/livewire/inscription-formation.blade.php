@@ -1,5 +1,6 @@
+@php($page = \App\Support\Pages::get('inscription'))
 <div>
-    <x-page-head title="Inscription" :lead="$formation->title" icon="pen" :crumbs="['Formations' => route('formations'), $formation->title => route('formation', $formation->slug)]" />
+    <x-page-head :page="$page" title="Inscription" :lead="$formation->title" :crumbs="['Formations' => route('formations'), $formation->title => route('formation', $formation->slug)]" />
     <section class="section">
         <div class="wrap form-split">
             <form class="panel" wire:submit="submitForm" novalidate>
@@ -25,9 +26,7 @@
                 <h2>{{ $formation->title }}</h2>
                 <x-facts :rows="['calendar' => $formation->start_date ? \Carbon\Carbon::parse($formation->start_date)->translatedFormat('j F Y') : null, 'clock' => $formation->duration, 'pin' => $formation->location, 'tag' => $formation->price]" />
                 <ol class="steps">
-                    <li><x-badge-icon name="pen" />Vous remplissez ce formulaire</li>
-                    <li><x-badge-icon name="mail" />Un e-mail confirme votre inscription</li>
-                    <li><x-badge-icon name="phone" />Notre équipe vous contacte</li>
+                    @foreach ($page->list('steps') as $step)<li><x-badge-icon :name="$step['icon'] ?? 'check'" />{{ $step['title'] ?? '' }}</li>@endforeach
                 </ol>
             </aside>
         </div>

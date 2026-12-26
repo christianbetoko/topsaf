@@ -1,7 +1,9 @@
+@php($page = \App\Support\Pages::get('formations'))
 <div>
-    <x-page-head icon="cap" title="Formations" lead="Choisissez votre programme et inscrivez-vous en ligne." />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
+            @if ($page->text('list_title'))<div class="section-head"><h2>{{ $page->text('list_title') }}</h2>@if ($page->text('list_text'))<p class="lead">{{ $page->text('list_text') }}</p>@endif</div>@endif
             @if ($formations->count())
                 <div class="grid">
                     @foreach ($formations as $formation)
@@ -19,5 +21,8 @@
             @endif
         </div>
     </section>
-    <x-call />
+    <x-part :page="$page" name="themes" look="rows" tint />
+    <x-split :page="$page" name="why" />
+    <x-steps :title="$page->text('steps_title')" :steps="$page->list('steps')" :photo="$page->photoOf('steps_photo')" tint />
+    <x-ending :page="$page" />
 </div>

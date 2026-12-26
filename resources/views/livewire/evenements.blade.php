@@ -1,7 +1,9 @@
+@php($page = \App\Support\Pages::get('evenements'))
 <div>
-    <x-page-head icon="calendar" title="Événements" lead="Revivez en images les rencontres partagées avec notre communauté." />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
+            @if ($page->text('list_title'))<div class="section-head"><h2>{{ $page->text('list_title') }}</h2>@if ($page->text('list_text'))<p class="lead">{{ $page->text('list_text') }}</p>@endif</div>@endif
             @if ($events->count())
                 <div class="grid">
                     @foreach ($events as $event)
@@ -17,5 +19,6 @@
             @endif
         </div>
     </section>
-    <x-call />
+    <x-album-row :title="$page->text('albums_title')" />
+    <x-ending :page="$page" />
 </div>

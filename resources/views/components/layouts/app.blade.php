@@ -1,7 +1,8 @@
 @php
-    $pageTitle = $title ?? 'TOP SANTÉ FUKANG';
-    $pageDescription = $description ?? 'Santé, formation et entrepreneuriat en République démocratique du Congo : produits naturels Fukang, programmes de formation, conférences et adresses.';
-    $pageImage = $image ?? asset('assets/img/photos/public-bbs-large.webp');
+    $current = \App\Support\Pages::current();
+    $pageTitle = $current?->seoTitle() ?? $title ?? 'TOP SANTÉ FUKANG';
+    $pageDescription = $current?->seoDescription() ?? $description ?? 'Santé, formation et entrepreneuriat en République démocratique du Congo : produits naturels Fukang, programmes de formation, conférences et adresses.';
+    $pageImage = $image ?? $current?->image() ?? asset('assets/img/photos/public-bbs-large.webp');
     $version = fn ($file) => asset($file).'?v='.filemtime(public_path($file));
 @endphp
 <!DOCTYPE html>

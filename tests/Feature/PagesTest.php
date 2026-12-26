@@ -14,7 +14,7 @@ class PagesTest extends SiteTestCase
     public function test_every_page_opens_in_french_and_english(): void
     {
         foreach (self::PAGES as $page) {
-            $this->get('http://localhost'.$page)->assertOk()->assertSee('<html lang="fr">', false)->assertSee('christianbetoko.dev');
+            $this->get('http://localhost'.$page)->assertOk()->assertSee('<html lang="fr">', false)->assertDontSee('class="credit"', false);
             $this->get('http://localhost'.rtrim('/en'.$page, '/'))->assertOk()->assertSee('<html lang="en">', false)->assertSee('Terms of use');
         }
     }

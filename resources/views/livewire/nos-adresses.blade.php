@@ -1,5 +1,6 @@
+@php($page = \App\Support\Pages::get('nos-adresses'))
 <div>
-    <x-page-head icon="pin" title="Nos adresses" :lead="$count . ' lieux d’accueil en République démocratique du Congo.'" />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
             @if ($count)
@@ -26,5 +27,6 @@
             @endif
         </div>
     </section>
-    <x-call title="Pas d’adresse près de chez vous ?" text="Écrivez-nous : nous vous mettrons en relation avec l’équipe la plus proche." />
+    <x-part :page="$page" name="visit" tint />
+    <x-ending :page="$page" />
 </div>

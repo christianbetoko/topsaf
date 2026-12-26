@@ -1,7 +1,9 @@
+@php($page = \App\Support\Pages::get('photos'))
 <div>
-    <x-page-head title="Albums photos" lead="Nos rencontres et nos étapes, album par album." icon="photo" />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
+            @if ($page->text('list_title'))<div class="section-head"><h2>{{ $page->text('list_title') }}</h2>@if ($page->text('list_text'))<p class="lead">{{ $page->text('list_text') }}</p>@endif</div>@endif
             @if ($albums->isNotEmpty())
                 <div class="grid albums">
                     @foreach ($albums as $album)<x-album :album="$album" />@endforeach
@@ -9,8 +11,7 @@
             @else
                 <x-empty title="Aucun album publié">Les photos de nos événements apparaîtront ici.</x-empty>
             @endif
-            <div class="btn-row" style="margin-top:56px"><a class="btn btn-line" href="{{ route('videos') }}"><x-picto name="play" />Voir les vidéos</a></div>
         </div>
     </section>
-    <x-call />
+    <x-ending :page="$page" />
 </div>

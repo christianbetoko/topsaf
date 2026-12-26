@@ -1,9 +1,11 @@
+@php($common = \App\Support\Pages::get('commun'))
+@php($footerPages = \App\Support\Pages::added()->where('in_footer', true))
 <footer class="foot">
     @if ($canSubscribe)
         <section class="news-band" aria-labelledby="news-title">
             <div class="wrap">
                 <x-badge-icon name="mail" />
-                <div><h2 id="news-title">Restez informé</h2><p>Formations, conférences et nouveautés par e-mail.</p></div>
+                <div><h2 id="news-title">{{ $common->text('news_title') }}</h2><p>{{ $common->text('news_text') }}</p></div>
                 <form wire:submit="subscribe" novalidate>
                     <x-trap />
                     <label class="sr-only" for="news-email">Votre adresse e-mail</label>
@@ -24,7 +26,7 @@
                     <img src="{{ \App\Models\Enterprise::logoUrl($enterprise) }}" alt="" width="52" height="52">
                     @if ($enterprise?->logo2)<img src="{{ \App\Models\Enterprise::logoUrl($enterprise, 'logo2') }}" alt="" width="72" height="52">@endif
                 </a>
-                <p>Santé, formation et entrepreneuriat en République démocratique du Congo, depuis 2010.</p>
+                <p>{{ $common->text('footer_text') }}</p>
                 @if ($socials->isNotEmpty())
                     <ul class="socials">
                         @foreach ($socials as $social)
@@ -51,6 +53,7 @@
                     <li><a href="{{ route('conferences') }}">Conférences et BBS</a></li>
                     <li><a href="{{ route('evenements') }}">Événements</a></li>
                     <li><a href="{{ route('produits') }}">Produits</a></li>
+                    @foreach ($footerPages as $added)<li><a href="{{ $added->url() }}">{{ \App\Support\Pages::custom($added)->title() }}</a></li>@endforeach
                 </ul>
             </nav>
             <div>
@@ -68,7 +71,6 @@
                 <li><a href="{{ route('conditions') }}">Conditions d’utilisation</a></li>
                 <li><a href="{{ route('confidentialite') }}">Politique de confidentialité</a></li>
             </ul>
-            <strong class="credit">Webmaster : <a href="https://christianbetoko.dev" target="_blank" rel="noopener">Christian Betoko</a></strong>
         </div>
     </div>
 </footer>

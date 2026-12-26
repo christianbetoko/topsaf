@@ -1,17 +1,24 @@
+@php($page = \App\Support\Pages::get('history'))
 <div>
-    <x-page-head title="Notre histoire" lead="Les grandes étapes, de 2010 à aujourd’hui." icon="clock" />
-    <section class="section">
-        <div class="wrap">
-            <x-dates />
-            @if ($enterprise?->historique)
-                <details class="more"><summary><span>Lire toute l’histoire</span></summary><div class="prose narrow">{!! $enterprise->historique !!}</div></details>
-            @endif
+    <x-page-head :page="$page" />
+    <section class="section"><div class="wrap"><x-dates /></div></section>
+    <section class="section section-tint">
+        <div class="wrap split">
+            <x-collage :big="$page->photoOf('story_photo')" :small="$page->photoOf('story_photo_2')" />
+            <div>
+                <h2>{{ $page->text('story_title') }}</h2>
+                <div class="prose split-text">{{ $page->html('story_html') }}</div>
+                @if ($enterprise?->historique)
+                    <details class="more"><summary><span>Lire toute l’histoire</span></summary><div class="prose">{!! $enterprise->historique !!}</div></details>
+                @endif
+            </div>
         </div>
     </section>
+    <x-part :page="$page" name="drivers" look="panel" />
     @if ($historyPhotos->isNotEmpty())
-        <section class="section section-tint">
+        <section class="section">
             <div class="wrap">
-                <div class="section-head section-head-row"><div><h2>En images</h2></div><a class="btn btn-line" href="{{ route('photos') }}"><x-picto name="photo" />Galerie photos</a></div>
+                <div class="section-head section-head-row"><h2>{{ $page->text('photos_title') }}</h2><a class="btn btn-line" href="{{ route('photos') }}"><x-picto name="photo" />Galerie photos</a></div>
                 <div class="story">
                     @foreach ($historyPhotos as $photo)
                         <article class="reveal">
@@ -23,5 +30,5 @@
             </div>
         </section>
     @endif
-    <x-call title="Écrivez la suite avec nous" />
+    <x-ending :page="$page" />
 </div>

@@ -1,9 +1,12 @@
+@php($page = \App\Support\Pages::get('home'))
+@php($words = preg_split('/\s+/u', trim((string) $page->text('hero_title'))))
+@php($last = array_pop($words))
 <div>
     <section class="hero">
         <div class="wrap hero-in">
             <div>
-                <h1>Prendre soin de soi, apprendre, <span class="mark">entreprendre.<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15C70 4 190 3 295 12" pathLength="100" /></svg></span></h1>
-                <p class="lead">Médecine naturelle, formation et entrepreneuriat en République démocratique du Congo, depuis 2010.</p>
+                <h1>{{ implode(' ', $words) }} <span class="mark">{{ $last }}<svg viewBox="0 0 300 22" preserveAspectRatio="none" aria-hidden="true"><path d="M5 15C70 4 190 3 295 12" pathLength="100" /></svg></span></h1>
+                @if ($page->text('hero_text'))<p class="lead">{{ $page->text('hero_text') }}</p>@endif
                 <div class="btn-row">
                     <a class="btn" href="{{ route('formations') }}"><x-picto name="cap" />Découvrir les formations</a>
                     <a class="btn btn-line" href="{{ route('produits') }}"><x-picto name="bottle" />Voir les produits</a>
@@ -42,23 +45,13 @@
         </div>
     </section>
 
-    @if ($stats->isNotEmpty())
-        <section class="figures wrap" aria-label="Top Santé Fukang en chiffres">
-            <x-arcs />
-            <ul class="stats">
-                @foreach ($stats as $stat)
-                    @php($label = \Illuminate\Support\Str::ascii(mb_strtolower($stat->name)))
-                    @php($icon = collect(['form' => 'cap', 'membre' => 'users', 'client' => 'users', 'voiture' => 'car', 'prix' => 'gift', 'conf' => 'mic', 'bbs' => 'mic', 'produit' => 'bottle', 'adresse' => 'pin', 'pays' => 'pin'])->first(fn ($icon, $word) => str_contains($label, $word), 'heart'))
-                    <li><x-picto :name="$icon" /><b><span data-up="{{ (int) $stat->value }}">{{ number_format((float) $stat->value, 0, ',', "\u{202f}") }}</span>+</b><span>{{ $stat->name }}</span></li>
-                @endforeach
-            </ul>
-        </section>
-    @endif
+    <x-figures />
+    <x-blocks :page="$page" place="before" />
 
     <section class="section">
         <div class="wrap">
             <div class="section-head">
-                <h2>Trois façons d’avancer avec nous</h2>
+                <h2>{{ $page->text('domains_title') }}</h2>
             </div>
             <div class="domains">
                 <article class="domain reveal">
@@ -66,24 +59,24 @@
                         @foreach ($products->filter(fn ($p) => ! empty($p->images))->take(3) as $product)<img src="{{ asset('storage/' . $product->images[0]) }}" alt="" loading="lazy">@endforeach
                     </div>
                     <div class="domain-text">
-                        <x-badge-icon name="heart" /><h3>La santé au naturel</h3>
-                        <p>Compléments et soins de notre partenaire Fukang Healthcare.</p>
+                        <x-badge-icon name="heart" /><h3>{{ $page->text('health_title') }}</h3>
+                        <p>{{ $page->text('health_text') }}</p>
                         <a class="link" href="{{ route('produits') }}">Voir les produits</a>
                     </div>
                 </article>
                 <article class="domain reveal">
                     <x-arcs />
                     <div class="domain-text">
-                        <x-badge-icon name="cap" /><h3>La formation</h3>
-                        <p>Santé, finances, entreprise et développement personnel.</p>
+                        <x-badge-icon name="cap" /><h3>{{ $page->text('training_title') }}</h3>
+                        <p>{{ $page->text('training_text') }}</p>
                         <a class="link" href="{{ route('formations') }}">Voir les programmes</a>
                     </div>
                 </article>
                 <article class="domain reveal">
-                    <img class="domain-photo" src="{{ asset('assets/img/photos/public-bbs-large.webp') }}" alt="Le public d’une conférence BBS à Kinshasa" loading="lazy">
+                    <img class="domain-photo" src="{{ $page->photoOf('bbs_photo') }}" alt="Le public d’une conférence BBS à Kinshasa" loading="lazy">
                     <div class="domain-text">
-                        <x-badge-icon name="mic" /><h3>Les conférences Business &amp; Santé</h3>
-                        <p>Le Big Business Show réunit nos membres à Kinshasa, à Lubumbashi et ailleurs.</p>
+                        <x-badge-icon name="mic" /><h3>{{ $page->text('bbs_title') }}</h3>
+                        <p>{{ $page->text('bbs_text') }}</p>
                         @if ($nextConference)
                             <a class="link" href="{{ route('conference', $nextConference->slug) }}">Prochaine rencontre : {{ \Carbon\Carbon::parse($nextConference->_date)->translatedFormat('j F Y') }}</a>
                         @else
@@ -95,11 +88,16 @@
         </div>
     </section>
 
+    <x-split :page="$page" name="story" flip>
+        <ul class="pillars">@foreach ($page->list('pillars') as $item)<li><x-badge-icon :name="$item['icon'] ?? 'check'" />{{ $item['title'] ?? '' }}</li>@endforeach</ul>
+        <div class="btn-row"><a class="btn" href="{{ route('about') }}">Mieux nous connaître</a></div>
+    </x-split>
+
     @if ($products->isNotEmpty())
         <section class="section section-tint">
             <div class="wrap">
                 <div class="section-head section-head-row">
-                    <div><h2>Les produits Fukang</h2></div>
+                    <div><h2>{{ $page->text('products_title') }}</h2></div>
                     <a class="btn btn-line" href="{{ route('produits') }}">Tout le catalogue</a>
                 </div>
                 <div class="grid grid-4">
@@ -111,19 +109,21 @@
 
     <section class="section">
         <div class="wrap">
-            <div class="section-head"><h2>Un parcours commencé en 2010</h2></div>
+            <div class="section-head"><h2>{{ $page->text('dates_title') }}</h2></div>
             <x-dates />
             <div class="btn-row"><a class="btn btn-line" href="{{ route('history') }}">Lire notre histoire</a></div>
         </div>
     </section>
+
+    <x-part :page="$page" name="tips" look="panel" />
 
     @if ($cities->isNotEmpty())
         <section class="section section-tint">
             <div class="wrap">
                 <div class="section-head section-head-row">
                     <div>
-                        <h2>{{ $addressCount }} adresses à travers la RDC</h2>
-                        <p class="lead">Une équipe vous accueille près de chez vous.</p>
+                        <h2>{{ $page->text('cities_title') }}</h2>
+                        <p class="lead">{{ $page->text('cities_text') }}</p>
                     </div>
                     <a class="btn" href="{{ route('nos-adresses') }}">Trouver une adresse</a>
                 </div>
@@ -136,7 +136,7 @@
         <section class="section">
             <div class="wrap">
                 <div class="section-head section-head-row">
-                    <div><h2>Nos moments forts</h2></div>
+                    <div><h2>{{ $page->text('photos_title') }}</h2></div>
                     <div class="btn-row" style="margin:0"><a class="btn btn-line" href="{{ route('photos') }}"><x-picto name="photo" />Photos</a><a class="btn btn-line" href="{{ route('videos') }}"><x-picto name="play" />Vidéos</a></div>
                 </div>
                 <div class="mosaic">
@@ -148,5 +148,6 @@
         </section>
     @endif
 
-    <x-call />
+    <x-quotes :title="$page->text('quotes_title')" />
+    <x-ending :page="$page" />
 </div>

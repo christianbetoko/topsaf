@@ -1,6 +1,7 @@
+@php($page = \App\Support\Pages::get('photos'))
 @php($count = $album['photos']->count())
 <div>
-    <x-page-head :title="$album['title']" icon="photo" :crumbs="['Albums photos' => route('photos')]" :lead="collect([$album['description'], $album['date']?->translatedFormat('j F Y')])->filter()->implode(' ') ?: null" />
+    <x-page-head :page="$page" :title="$album['title']" :crumbs="[$page->title() => route('photos')]" :lead="collect([$album['description'], $album['date']?->translatedFormat('j F Y')])->filter()->implode(' ') ?: null" />
     <section class="section">
         <div class="wrap">
             <div class="mosaic" data-total="{{ $count }}">
@@ -14,5 +15,5 @@
             <div class="btn-row"><a class="btn" href="{{ route('photos') }}"><x-picto name="photo" />Tous les albums</a><x-share :title="$album['title']" /></div>
         </div>
     </section>
-    <x-call />
+    <x-ending :page="$page" />
 </div>

@@ -7,6 +7,7 @@
         'Galerie' => ['photos' => 'Albums photos', 'videos' => 'Vidéos'],
     ];
     $icons = ['about' => 'users', 'history' => 'clock', 'nos-adresses' => 'pin', 'testimolnials' => 'chat', 'faq' => 'search', 'formations' => 'cap', 'conferences' => 'mic', 'evenements' => 'calendar', 'photos' => 'photo', 'videos' => 'play'];
+    $places = ['À propos' => 'about', 'Activités' => 'activities', 'Galerie' => 'gallery'];
     $extra = ['Activités' => ['formation', 'conference', 'evenement', 'inscription-formation', 'inscription-conference'], 'Galerie' => ['album']];
 @endphp
 <div class="head">
@@ -28,11 +29,15 @@
             <ul>
                 <li><a href="{{ route('home') }}" @class(['is-on' => request()->routeIs('home')])>Accueil</a></li>
                 @foreach ($menu as $label => $links)
+                    @php($added = \App\Support\Pages::added($places[$label]))
                     <li>
-                        <button type="button" aria-expanded="false" @class(['nav-toggle', 'is-on' => request()->routeIs(...array_keys($links), ...($extra[$label] ?? []))])>{{ $label }} <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
+                        <button type="button" aria-expanded="false" @class(['nav-toggle', 'is-on' => request()->routeIs(...array_keys($links), ...($extra[$label] ?? [])) || $added->contains('slug', request()->route('slug')) && request()->routeIs('page')])>{{ $label }} <i class="fa fa-chevron-down" aria-hidden="true"></i></button>
                         <ul class="sub">
                             @foreach ($links as $route => $text)
                                 <li><a href="{{ route($route) }}" @class(['is-on' => request()->routeIs($route)]) @if (request()->routeIs($route)) aria-current="page" @endif><x-picto :name="$icons[$route]" />{{ $text }}</a></li>
+                            @endforeach
+                            @foreach ($added as $item)
+                                <li><a href="{{ $item->url() }}"><x-picto :name="$item->icon ?: 'leaf'" />{{ \App\Support\Pages::custom($item)->title() }}</a></li>
                             @endforeach
                         </ul>
                     </li>

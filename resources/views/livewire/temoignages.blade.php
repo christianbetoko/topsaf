@@ -1,7 +1,9 @@
+@php($page = \App\Support\Pages::get('testimolnials'))
 <div>
-    <x-page-head icon="chat" title="Témoignages" lead="Les retours de celles et ceux qui ont participé à nos activités." />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
+            @if ($page->text('list_title'))<div class="section-head"><h2>{{ $page->text('list_title') }}</h2>@if ($page->text('list_text'))<p class="lead">{{ $page->text('list_text') }}</p>@endif</div>@endif
             @if ($temoignages->count())
                 <div class="grid">
                     @foreach ($temoignages as $temoignage)
@@ -27,5 +29,6 @@
             @endif
         </div>
     </section>
-    <x-call />
+    <x-part :page="$page" name="share" look="panel" />
+    <x-ending :page="$page" />
 </div>

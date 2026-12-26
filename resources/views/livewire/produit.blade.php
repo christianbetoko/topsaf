@@ -1,6 +1,7 @@
+@php($page = \App\Support\Pages::get('produits'))
 @php($images = is_array($produit->images) ? array_values(array_filter($produit->images)) : [])
 <div>
-    <x-page-head icon="bottle" :title="trim($produit->name)" :crumbs="['Produits' => route('produits')]" :lead="$produit->category ? trim($produit->category->name) : null" />
+    <x-page-head :page="$page" :title="trim($produit->name)" :crumbs="[$page->title() => route('produits')]" :lead="$produit->category ? trim($produit->category->name) : null" />
     <section class="section">
         <div class="wrap detail">
             <div class="detail-side">
@@ -24,5 +25,10 @@
             </div>
         </div>
     </section>
-    <x-call title="Où se procurer nos produits ?" text="Nos équipes vous renseignent dans l’adresse la plus proche de chez vous." />
+    @if ($related->isNotEmpty() && $page->text('related_title'))
+        <section class="section section-tint"><div class="wrap"><div class="section-head section-head-row"><h2>{{ $page->text('related_title') }}</h2><a class="btn btn-line" href="{{ route('produits') }}">Tout le catalogue</a></div>
+            <div class="grid grid-4">@foreach ($related as $product)<x-product-card :product="$product" level="h3" />@endforeach</div></div></section>
+    @endif
+    <x-part :page="$page" name="guide" look="panel" />
+    <x-ending :page="$page" />
 </div>

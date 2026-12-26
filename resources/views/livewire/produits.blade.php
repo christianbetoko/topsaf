@@ -1,7 +1,9 @@
+@php($page = \App\Support\Pages::get('produits'))
 <div>
-    <x-page-head icon="bottle" title="Nos produits" lead="Compléments alimentaires, soins et hygiène de la gamme Fukang." />
+    <x-page-head :page="$page" />
     <section class="section">
         <div class="wrap">
+            @if ($page->text('list_title'))<div class="section-head"><h2>{{ $page->text('list_title') }}</h2>@if ($page->text('list_text'))<p class="lead">{{ $page->text('list_text') }}</p>@endif</div>@endif
             <div class="filters" role="group" aria-label="Filtrer par catégorie">
                 <button type="button" wire:click="setCategory('*')" aria-pressed="{{ $activeCategory === '*' ? 'true' : 'false' }}">Tous les produits</button>
                 @foreach ($categories as $category)
@@ -20,5 +22,8 @@
             <x-health-note style="margin-top:56px" />
         </div>
     </section>
-    <x-call title="Où se procurer nos produits ?" text="Nos équipes vous renseignent sur la disponibilité et l’utilisation, dans l’adresse la plus proche de chez vous." />
+    <x-part :page="$page" name="guide" look="panel" />
+    <x-split :page="$page" name="natural" tint />
+    <x-steps :title="$page->text('steps_title')" :steps="$page->list('steps')" :photo="$page->photoOf('steps_photo')" />
+    <x-ending :page="$page" />
 </div>

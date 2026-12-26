@@ -18,6 +18,7 @@ use App\Livewire\Evenements;
 use App\Livewire\Evenement;
 use App\Livewire\Temoignages;
 use App\Livewire\AlbumPhotos;
+use App\Livewire\CustomPage;
 use App\Livewire\Faq;
 use App\Livewire\GaleriePhotos;
 use App\Livewire\GalerieVideos;
@@ -58,6 +59,7 @@ Route::middleware(RecordSiteVisit::class)->group(function () {
     Route::get('/galerie-photos', GaleriePhotos::class)->name('photos');
     Route::get('/galerie-photos/{slug}', AlbumPhotos::class)->name('album');
     Route::get('/galerie-videos', GalerieVideos::class)->name('videos');
+    Route::get('/page/{slug}', CustomPage::class)->name('page');
     Route::get('/faq', Faq::class)->name('faq');
     Route::get('/conditions-utilisation', Conditions::class)->name('conditions');
     Route::get('/politique-confidentialite', Confidentialite::class)->name('confidentialite');
