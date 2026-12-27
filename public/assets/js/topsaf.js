@@ -48,23 +48,53 @@
     });
     matchMedia('(min-width: 1041px)').addEventListener('change', (e) => e.matches && setNav(false));
 
-    // Diaporama de l'accueil
-    const ring = document.querySelector('[data-slides]');
-    if (ring) {
-        const photos = $$('.ring-photo img', ring), notes = $$('.slide-note', ring), dots = $$('.slide-nav button', ring);
-        let at = 0, timer;
+    // Grand slider de l'accueil. La barre de progression sert de minuterie : sans animation, il n'avance pas seul.
+    const slider = document.querySelector('[data-slider]');
+    const bars = slider ? $$('.slider-bars button', slider) : [];
+    if (bars.length > 1) {
+        const slides = $$('.slide', slider), pause = slider.querySelector('[data-pause]');
+        let at = 0, startX = null;
         const show = (i) => {
-            at = i;
-            [photos, notes].forEach((set) => set.forEach((el, n) => el.classList.toggle('is-on', n === i)));
-            dots.forEach((d, n) => d.setAttribute('aria-current', n === i));
+            const next = (i + slides.length) % slides.length;
+            if (next === at) return;
+            slides.forEach((el, n) => {
+                el.classList.toggle('was-on', n === at);
+                el.classList.toggle('is-on', n === next);
+                el.classList.toggle('is-next', n === next);
+                el.inert = n !== next;
+            });
+            // La photo suivante est chargée d'avance
+            slides[(next + 1) % slides.length].querySelector('img').loading = 'eager';
+            at = next;
+            bars.forEach((bar, n) => bar.setAttribute('aria-current', n === at));
         };
-        const stop = () => clearInterval(timer);
-        dots.forEach((d, i) => d.addEventListener('click', () => { stop(); show(i); }));
-        if (photos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            timer = setInterval(() => show((at + 1) % photos.length), 6500);
-            ring.addEventListener('pointerenter', stop);
-            ring.addEventListener('focusin', stop);
-        }
+        const setPause = (on) => {
+            slider.classList.toggle('is-paused', on);
+            pause.setAttribute('aria-pressed', on);
+            pause.setAttribute('aria-label', on ? say('Reprendre', 'Play') : say('Mettre en pause', 'Pause'));
+            pause.firstElementChild.className = on ? 'fa fa-play' : 'fa fa-pause';
+        };
+        const hold = (on) => slider.classList.toggle('is-held', on);
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause.hidden = true;
+        else slider.classList.add('is-auto');
+        slides[1].querySelector('img').loading = 'eager';
+        slider.addEventListener('animationend', (e) => e.animationName === 'slide-time' && show(at + 1));
+        bars.forEach((bar, n) => bar.addEventListener('click', () => show(n)));
+        $$('[data-step]', slider).forEach((b) => b.addEventListener('click', () => show(at + +b.dataset.step)));
+        pause.addEventListener('click', () => setPause(!slider.classList.contains('is-paused')));
+        slider.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') show(at - 1);
+            if (e.key === 'ArrowRight') show(at + 1);
+        });
+        slider.addEventListener('focusin', (e) => hold(e.target.matches(':focus-visible')));
+        slider.addEventListener('focusout', () => hold(false));
+        slider.addEventListener('pointerover', (e) => e.pointerType === 'mouse' && hold(!!e.target.closest('a, button')));
+        slider.addEventListener('pointerleave', () => hold(false));
+        slider.addEventListener('touchstart', (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
+        slider.addEventListener('touchend', (e) => {
+            const move = e.changedTouches[0].clientX - startX;
+            if (Math.abs(move) > 50) show(at + (move < 0 ? 1 : -1));
+        });
     }
 
     // Petites images (logos) : montrées entières, jamais étirées

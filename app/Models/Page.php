@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Support\PageCatalog;
 use App\Support\Pages;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 
 class Page extends Model
@@ -43,6 +44,6 @@ class Page extends Model
             return route('page', $this->slug);
         }
 
-        return in_array($this->key, PageCatalog::WITHOUT_ADDRESS, true) ? null : route($this->key);
+        return in_array($this->key, PageCatalog::WITHOUT_ADDRESS, true) || ! Route::has($this->key) ? null : route($this->key);
     }
 }

@@ -42,6 +42,7 @@
                         </ul>
                     </li>
                 @endforeach
+                @if (Route::has('actualites'))<li><a href="{{ route('actualites') }}" @class(['is-on' => request()->routeIs('actualites', 'actualite')])>Actualités</a></li>@endif
                 <li><a href="{{ route('produits') }}" @class(['is-on' => request()->routeIs('produits', 'produit')])>Produits</a></li>
                 <li><a class="btn" href="{{ route('contact') }}">Nous contacter</a></li>
             </ul>

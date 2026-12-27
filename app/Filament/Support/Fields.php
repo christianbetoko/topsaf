@@ -23,6 +23,7 @@ class Fields
 {
     /** Modèles de texte proposés dans les descriptions. */
     private const TEMPLATES = [
+        'article' => '<p>L’essentiel en une ou deux phrases : qui, quoi, où et quand.</p><h3>Ce qui s’est passé</h3><p>Racontez les faits dans l’ordre.</p><h3>À retenir</h3><ul><li>Premier point</li><li>Deuxième point</li></ul><h3>Et ensuite ?</h3><p>La prochaine étape ou la personne à contacter.</p>',
         'event' => '<h3>En bref</h3><p>Présentez la rencontre en deux ou trois phrases.</p><h3>Au programme</h3><ul><li>Accueil des participants</li><li>Interventions</li><li>Remise des prix</li></ul><h3>Infos pratiques</h3><p>Accès, tenue, personne à contacter.</p>',
         'conference' => '<h3>En bref</h3><p>Le thème de la conférence et son objectif.</p><h3>Au programme</h3><ul><li>Accueil</li><li>Intervenants</li><li>Questions et échanges</li></ul><h3>Pour qui ?</h3><p>Les personnes concernées.</p>',
         'formation' => '<h3>Objectif</h3><p>Ce que les participants sauront faire à la fin.</p><h3>Programme</h3><ul><li>Premier thème</li><li>Deuxième thème</li><li>Mise en pratique</li></ul><h3>Pour qui ?</h3><p>Niveau demandé et matériel à apporter.</p>',

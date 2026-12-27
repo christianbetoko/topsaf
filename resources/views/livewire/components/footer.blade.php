@@ -42,6 +42,7 @@
                     <li><a href="{{ route('about') }}">Qui sommes-nous</a></li>
                     <li><a href="{{ route('history') }}">Historique</a></li>
                     <li><a href="{{ route('testimolnials') }}">Témoignages</a></li>
+                    @if (Route::has('actualites'))<li><a href="{{ route('actualites') }}">Actualités</a></li>@endif
                     <li><a href="{{ route('photos') }}">Galerie photos</a></li>
                     <li><a href="{{ route('videos') }}">Galerie vidéos</a></li>
                     <li><a href="{{ route('faq') }}">Questions fréquentes</a></li>

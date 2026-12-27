@@ -23,27 +23,28 @@ class SlideResource extends Resource
 {
     protected static ?string $model = Slide::class;
 
-    protected static ?string $modelLabel = 'diapositive';
+    protected static ?string $modelLabel = 'image du slider';
 
-    protected static ?string $pluralModelLabel = 'Diapositives';
+    protected static bool $hasTitleCaseModelLabel = false;
+
+    protected static ?string $pluralModelLabel = 'Slider d’accueil';
 
     protected static ?string $navigationIcon = 'heroicon-o-photo';
     protected static ?string $navigationGroup = 'Site & identité';
     protected static ?int $navigationSort = 2;
     
-    protected static ?string $navigationLabel = 'Slideshow';
+    protected static ?string $navigationLabel = 'Slider d’accueil';
 
     public static function form(Form $form): Form
     {
         return $form
             ->schema([
-                Section::make('Contenu du Slide')
+                Section::make('Texte sur l’image')
                     ->icon('heroicon-o-document-text')
-                    ->description('Informations textuelles affichées sur l\'image.')
+                    ->description('La première image du slider se règle dans « Pages du site », Accueil. Celles-ci viennent ensuite.')
                     ->schema([
                         TextInput::make('title')
-                            ->label('Titre du Slide')
-                            ->required()
+                            ->label('Titre')
                             ->maxLength(255),
 
                         Textarea::make('description')
@@ -66,8 +67,14 @@ class SlideResource extends Resource
                     ->icon('heroicon-o-photo')
                     ->schema([
                         FileUpload::make('image')
-                            ->label('Image de fond')
-                            ->image(),
+                            ->label('Grande photo')
+                            ->image()
+                            ->imageEditor()
+                            ->imageResizeMode('contain')
+                            ->imageResizeTargetWidth('1920')
+                            ->imageResizeTargetHeight('1920')
+                            ->imageResizeUpscale(false)
+                            ->helperText('Photo horizontale d’au moins 1600 pixels de large. Le sujet doit être plutôt à droite : le texte est à gauche. Une image de moins de 1000 pixels est montrée entière, à côté du texte.'),
                         
                         Fields::web('video_url', 'Lien vidéo'),
                     ])->columnSpan(2),
@@ -77,7 +84,8 @@ class SlideResource extends Resource
                     ->schema([
                         TextInput::make('text_button')
                             ->label('Texte du bouton')
-                            ->placeholder('Ex: En savoir plus'),
+                            ->placeholder('En savoir plus')
+                            ->maxLength(60),
                         
                         Fields::web('url', 'Lien du bouton', '/formations ou https://…'),
                     ])->columns(2)->columnSpanFull(),
@@ -110,7 +118,9 @@ class SlideResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
             ->striped()
-            ->defaultSort('created_at', 'desc')
+            ->defaultSort(fn ($query) => $query->orderBy('position')->orderByDesc('id'))
+            ->reorderable('position')
+            ->paginated(false)
             ->filters([
                 Tables\Filters\TernaryFilter::make('is_active')
                     ->label('Visibilité'),

@@ -9,7 +9,7 @@ use Tests\SiteTestCase;
 
 class PagesTest extends SiteTestCase
 {
-    private const PAGES = ['/', '/apropos', '/historique', '/contact', '/temoignages', '/nos-adresses', '/formations', '/conferences', '/evenements', '/formation/motivation', '/conference/bbs', '/produits', '/inscription-formation/motivation', '/inscription-conference/bbs', '/galerie-photos', '/galerie-videos', '/faq', '/conditions-utilisation', '/politique-confidentialite'];
+    private const PAGES = ['/', '/apropos', '/historique', '/contact', '/temoignages', '/nos-adresses', '/formations', '/conferences', '/evenements', '/actualites', '/formation/motivation', '/conference/bbs', '/produits', '/inscription-formation/motivation', '/inscription-conference/bbs', '/galerie-photos', '/galerie-videos', '/faq', '/conditions-utilisation', '/politique-confidentialite'];
 
     public function test_every_page_opens_in_french_and_english(): void
     {

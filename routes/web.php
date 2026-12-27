@@ -17,6 +17,8 @@ use App\Livewire\Contact;
 use App\Livewire\Evenements;
 use App\Livewire\Evenement;
 use App\Livewire\Temoignages;
+use App\Livewire\Actualite;
+use App\Livewire\Actualites;
 use App\Livewire\AlbumPhotos;
 use App\Livewire\CustomPage;
 use App\Livewire\Faq;
@@ -51,6 +53,8 @@ Route::middleware(RecordSiteVisit::class)->group(function () {
     Route::get('/evenements', Evenements::class)->name('evenements');
     Route::get('/evenement/{slug}', Evenement::class)->name('evenement');
     Route::get('/conference/{slug}', SingleConference::class)->name('conference');
+    Route::get('/actualites', Actualites::class)->name('actualites');
+    Route::get('/actualite/{slug}', Actualite::class)->name('actualite');
     Route::get('/produits', Produits::class)->name('produits');
     Route::get('/produit/{slug}', Produit::class)->name('produit');
     Route::get('/formation/{slug}', SingleFormation::class)->name('formation');

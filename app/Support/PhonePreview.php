@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Models\Article;
+use App\Models\ArticleCategory;
 use App\Models\Conference;
 use App\Models\Event;
 use App\Models\Formation;
@@ -19,6 +21,11 @@ class PhonePreview
         $data = match ($type) {
             'event' => self::activity(new Event, 'start_date', 'calendar', $get),
             'conference' => self::activity(new Conference, '_date', 'mic', $get) + ['button' => 'S’inscrire'],
+            'article' => [
+                'title' => $get('title') ?: Article::untitled(), 'icon' => 'news', 'image' => self::image($get('image')), 'lead' => $get('excerpt'), 'html' => $get('content'),
+                'tag' => ArticleCategory::find($get('article_category_id'))?->name,
+                'facts' => ['calendar' => Carbon::parse($get('published_at') ?: now('Africa/Kinshasa'))->translatedFormat('j F Y')],
+            ],
             'formation' => [
                 'title' => $get('title') ?: Formation::untitled(), 'icon' => 'cap', 'image' => self::image($get('image')), 'html' => $get('description'), 'button' => 'S’inscrire',
                 'facts' => ['calendar' => collect([$get('start_date'), $get('end_date')])->filter()->map(fn ($date) => Carbon::parse($date)->translatedFormat('j F Y'))->implode(' – '), 'clock' => $get('duration'), 'pin' => $get('location'), 'user' => $get('instructor'), 'tag' => $get('price')],

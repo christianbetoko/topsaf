@@ -16,7 +16,7 @@ class PageCatalog
         'heart' => 'Cœur (santé)', 'leaf' => 'Feuille (nature)', 'cap' => 'Toque (formation)', 'rocket' => 'Fusée (entreprendre)', 'coins' => 'Pièces (finances)',
         'users' => 'Groupe', 'user' => 'Personne', 'pin' => 'Lieu', 'calendar' => 'Calendrier', 'mic' => 'Micro (conférence)', 'phone' => 'Téléphone', 'mail' => 'E-mail',
         'chat' => 'Discussion', 'home' => 'Maison', 'pen' => 'Stylo', 'tag' => 'Étiquette', 'clock' => 'Horloge', 'check' => 'Validé', 'shield' => 'Bouclier', 'photo' => 'Photo',
-        'play' => 'Lecture', 'target' => 'Cible', 'eye' => 'Œil', 'handshake' => 'Poignée de main', 'car' => 'Voiture', 'bottle' => 'Flacon', 'search' => 'Loupe', 'globe' => 'Monde', 'gift' => 'Cadeau',
+        'play' => 'Lecture', 'target' => 'Cible', 'eye' => 'Œil', 'handshake' => 'Poignée de main', 'car' => 'Voiture', 'bottle' => 'Flacon', 'search' => 'Loupe', 'globe' => 'Monde', 'gift' => 'Cadeau', 'news' => 'Journal',
     ];
 
     public const MENUS = ['about' => 'Menu « À propos »', 'activities' => 'Menu « Activités »', 'gallery' => 'Menu « Galerie »'];
@@ -63,9 +63,10 @@ class PageCatalog
             'home' => [
                 'title' => 'Accueil', 'icon' => 'home', 'image' => 'public-bbs',
                 'fields' => [
-                    'Ouverture' => [
+                    'Première image du slider' => [
                         'hero_title' => ['text', 'Grand titre (le dernier mot est souligné)', 'Prendre soin de soi, apprendre, entreprendre.'],
                         'hero_text' => ['area', 'Texte', 'Médecine naturelle, formation et entrepreneuriat en République démocratique du Congo, depuis 2010.'],
+                        'hero_photo' => ['image', 'Photo de la première image du slider', 'foule'],
                     ],
                     'Trois domaines' => [
                         'domains_title' => ['text', 'Titre de la partie', 'Trois façons d’avancer avec nous'],
@@ -90,6 +91,7 @@ class PageCatalog
                         'tips' => ['cards', 'Éléments', [self::item('leaf', '400 g de fruits et légumes', 'Au moins cinq portions par jour. Le manioc et la patate douce ne comptent pas dans ce total.'), self::item('shield', 'Moins de 5 g de sel', 'Environ une cuillère à café par jour, en comptant les bouillons et les plats préparés.'), self::item('bottle', 'Moins de sucre ajouté', 'Les sucres libres restent sous 10 % de l’énergie de la journée, soit environ 50 g. Les jus en contiennent aussi.'), self::item('clock', '150 minutes d’activité', 'Par semaine, au moins : marcher d’un bon pas, danser ou faire du vélo suffit.')]],
                     ],
                     'Autres titres' => [
+                        'news_title' => ['text', 'Actualités', 'Les dernières nouvelles'],
                         'products_title' => ['text', 'Produits', 'Les produits Fukang'],
                         'dates_title' => ['text', 'Parcours', 'Un parcours commencé en 2010'],
                         'quotes_title' => ['text', 'Témoignages', 'Ils ont participé'],
@@ -224,6 +226,14 @@ class PageCatalog
                 'fields' => [
                     'La page' => ['list_title' => ['text', 'Titre de la liste', 'Les rencontres passées'], 'list_text' => ['area', 'Texte', 'Conférences, remises de prix, accueil de nouveaux membres : chaque rencontre laisse des images et des souvenirs. Ouvrez un événement pour voir ses photos et ses vidéos.'], 'albums_title' => ['text', 'Titre des albums', 'Tous nos albums']],
                     'Page d’un événement' => ['detail_title' => ['text', 'Titre du texte', 'À propos de cet événement'], 'photos_title' => ['text', 'Titre des photos', 'L’événement en images'], 'video_title' => ['text', 'Titre de la vidéo', 'L’événement en vidéo']],
+                ] + $question,
+            ],
+            'actualites' => [
+                'title' => 'Actualités', 'lead' => 'Les nouvelles de TOP SANTÉ FUKANG et de ses équipes.', 'icon' => 'news', 'image' => 'assemblee',
+                'explore' => ['evenements', 'conferences', 'photos'],
+                'fields' => [
+                    'La page' => ['list_title' => ['text', 'Titre de la liste', 'Quoi de neuf ?'], 'list_text' => ['area', 'Texte', 'Annonces, retours d’événements et conseils santé, publiés par notre équipe.']],
+                    'Page d’une actualité' => ['photos_title' => ['text', 'Titre des photos', 'En images'], 'related_title' => ['text', 'Titre des autres actualités', 'À lire aussi']],
                 ] + $question,
             ],
             'photos' => [
