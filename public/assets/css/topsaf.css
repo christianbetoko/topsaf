@@ -918,3 +918,20 @@ select.input { appearance: auto; }
     .news-grid > .card:first-child:not(:only-child) .card-img { min-height: 240px; }
     .article-photo { border-radius: 24px; }
 }
+
+/* ---------- Pages de détail (produit, formation, conférence, événement) sur tablette et téléphone ---------- */
+.detail > * { min-width: 0; }
+.detail .prose { overflow-wrap: break-word; }
+.detail .prose table { display: block; max-width: 100%; overflow-x: auto; }
+@media (max-width: 960px) {
+    .detail { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .detail-img img { max-height: min(560px, 70vh); }
+}
+@media (max-width: 640px) {
+    .detail { gap: 26px; }
+    .detail-img { min-height: 220px; border-radius: 26px; }
+    .detail-side .price { font-size: 1.9rem; }
+    .thumbs { grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px; }
+    .detail .btn-row { gap: 10px; }
+    .detail .btn-row .btn { flex: 1 1 100%; }
+}
